@@ -18,6 +18,22 @@ describe('security headers (F5-01, F5-04)', () => {
     expect(csp).not.toContain('unsafe-eval')
   })
 
+  it('allows the Google tag inline code by hash only (GA4 fix, 2026-11-21)', () => {
+    const csp = toml.match(/Content-Security-Policy = "([^"]+)"/)?.[1] ?? ''
+    // The Google tag runs its container code as inline script/style in a
+    // hidden srcdoc iframe; the CSP blocked it, so the tag loaded but
+    // never sent any hit. These hashes allow exactly that Google code
+    // (reported by Chrome's CSP violation messages on 2026-11-21).
+    // If Google changes it, the console reports the new hashes.
+    expect(csp).toContain(
+      "'sha256-BKKP2XO6WOEc3kXOIlr2ZoY83hamalKjPY9xBcbXVuw='",
+    )
+    expect(csp).toContain(
+      "'sha256-rPBvNPC1YuUtNnZ3WySMPMqVRg52FSPEBL864dczfbg='",
+    )
+    expect(csp).not.toContain('unsafe-inline')
+  })
+
   it('sets the other hardening headers on all paths', () => {
     expect(toml).toContain('X-Content-Type-Options = "nosniff"')
     expect(toml).toContain('X-Frame-Options = "DENY"')

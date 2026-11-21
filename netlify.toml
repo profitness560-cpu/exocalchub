@@ -18,8 +18,18 @@
 #   'unsafe-eval' is used: there is no inline JavaScript in the app, and
 #   the JSON-LD structured-data blocks (type="application/ld+json") are
 #   not executable scripts, so script-src does not apply to them.
+#   One exception, added 2026-11-21 (GA4 fix): the Google tag runs its
+#   container code as inline script/style inside a hidden srcdoc iframe,
+#   and the CSP blocked it, so the tag loaded but never sent any hit
+#   (dataLayer stayed undefined, no g/collect request, Realtime 0).
+#   The two sha256 hashes in script-src/style-src allow exactly that
+#   Google code (reported by Chrome's CSP violation messages on
+#   2026-11-21) and nothing else. If Google changes that code, the hashes
+#   stop matching and the console will report the new hashes — add the
+#   new ones, do not fall back to 'unsafe-inline'.
 # - style-src 'self': all CSS is same-origin and the app uses no inline
-#   styles, so no 'unsafe-inline' is needed here either.
+#   styles, so no 'unsafe-inline' is needed here either, apart from the
+#   single Google-tag style hash above.
 # - connect-src includes google-analytics.com because gtag sends its
 #   beacons there when analytics is enabled. With no Measurement ID
 #   configured, nothing is loaded and nothing connects.
@@ -32,7 +42,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BKKP2XO6WOEc3kXOIlr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'sha256-rPBvNPC1YuUtNnZ3WySMPMqVRg52FSPEBL864dczfbg='; img-src 'self' data:; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
