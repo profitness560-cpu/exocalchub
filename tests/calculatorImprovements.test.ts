@@ -15,10 +15,10 @@ describe('calculator improvements', () => {
     expect(activity.type).toBe('select')
     expect(activity.options).toEqual([
       { value: 1.2, label: 'Sedentary — 1.2' },
-      { value: 1.375, label: 'Lightly active — 1.375' },
-      { value: 1.55, label: 'Moderately active — 1.55' },
-      { value: 1.725, label: 'Very active — 1.725' },
-      { value: 1.9, label: 'Extremely active — 1.9' },
+      { value: 1.375, label: 'Light — 1.375' },
+      { value: 1.55, label: 'Moderate — 1.55' },
+      { value: 1.725, label: 'Active — 1.725' },
+      { value: 1.9, label: 'Very active — 1.9' },
     ])
   })
 
@@ -29,7 +29,7 @@ describe('calculator improvements', () => {
     expect(calculate('calorie', { bmr: 1780, activity: 1.9 }).headline).toBe('3,382 calories/day')
     // The steps name the chosen level and show its exact multiplier.
     const result = calculate('calorie', { bmr: 1780, activity: 1.375 })
-    expect(result.steps?.join(' ')).toContain('Lightly active')
+    expect(result.steps?.join(' ')).toContain('Light')
     expect(result.steps?.join(' ')).toContain('1.375')
     // Worked example unchanged: 1,649 × 1.55 = 2,556.
     expect(calculate('calorie', { bmr: 1649, activity: 1.55 }).headline).toBe('2,556 calories/day')
