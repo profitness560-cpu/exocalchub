@@ -9,7 +9,13 @@ import type { Calculator } from '../data/calculators'
 // would be accepted and silently treated as the truthy option, and a
 // field with non-contiguous options would accept values between them.
 // The 'expression' field (Scientific, dedicated page) passes its raw text
-// through to the safe parser; it is never executed.
+// through to the safe parser; it is never executed. Other free-text fields
+// (type 'text', e.g. the Average number list) also pass their raw text
+// through, after their own validate hook has approved it.
+// A field with requiredWhen is required only while its controlling field
+// holds the given value; left empty at other times it validates as 0 and
+// the calculation ignores it (Body Fat hip for men, Ratio's known value
+// in simplify mode).
 export function validateFieldValues(
   calculator: Calculator,
   values: Record<string, string>,
@@ -19,10 +25,21 @@ export function validateFieldValues(
   for (const field of calculator.fields) {
     const raw = values[field.id]?.trim() ?? ''
     if (!raw) {
+      if (field.requiredWhen && Number(values[field.requiredWhen.field]) !== field.requiredWhen.value) {
+        numeric[field.id] = 0
+        continue
+      }
       nextErrors[field.id] = `Enter ${field.label.toLowerCase()}.`
       continue
     }
-    if (field.id === 'expression') {
+    if (field.id === 'expression' || field.type === 'text') {
+      if (field.validate) {
+        const message = field.validate(raw)
+        if (message) {
+          nextErrors[field.id] = message
+          continue
+        }
+      }
       numeric[field.id] = raw as unknown as number
       continue
     }

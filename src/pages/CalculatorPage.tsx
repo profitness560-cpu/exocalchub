@@ -77,7 +77,7 @@ export function CalculatorPage({ calculator }: CalculatorPageProps) {
                 {field.options?.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             ) : (
-              <input id={`field-${field.id}`} type={field.id === 'expression' ? 'text' : 'number'} inputMode={field.id === 'expression' ? 'text' : 'decimal'} value={values[field.id]} min={field.min} max={field.max} step={field.step} onChange={(event) => setValues({ ...values, [field.id]: event.target.value })} aria-invalid={Boolean(errors[field.id])} aria-describedby={errors[field.id] ? `error-${field.id}` : undefined} />
+              <input id={`field-${field.id}`} type={field.id === 'expression' || field.type === 'text' ? 'text' : 'number'} inputMode={field.id === 'expression' || field.type === 'text' ? 'text' : 'decimal'} value={values[field.id]} min={field.min} max={field.max} step={field.step} onChange={(event) => setValues({ ...values, [field.id]: event.target.value })} aria-invalid={Boolean(errors[field.id])} aria-describedby={errors[field.id] ? `error-${field.id}` : undefined} />
             )}
             {errors[field.id] && <span className="calculator-page__error" id={`error-${field.id}`} role="alert">{errors[field.id]}</span>}
           </div>)}

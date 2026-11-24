@@ -23,7 +23,7 @@ const cases: { id: string; values: Record<string, number | string>; headline: st
   { id: 'profit-margin', values: { revenue: 100, cost: 60 }, headline: '40% profit margin', resultContains: 'Profit margin 40%' },
   { id: 'percentage', values: { principal: 12.5, rate: 80, mode: 0 }, headline: '10', resultContains: '10' },
   { id: 'scientific', values: { expression: 'sqrt(16) + 2^3' }, headline: '12', resultContains: '12' },
-  { id: 'average', values: { number1: 10, number2: 20, number3: 30 }, headline: '20', resultContains: '20' },
+  { id: 'average', values: { numbers: '10, 20, 30' }, headline: '20', resultContains: '20' },
   { id: 'ratio', values: { a: 2, b: 3, c: 10 }, headline: '15', resultContains: '15' },
   { id: 'fraction', values: { a: 1, b: 2, c: 1, d: 3 }, headline: '5/6', resultContains: '5/6' },
   { id: 'length', values: { value: 100, unit: 0 }, headline: '328.08', resultContains: '328.08' },
