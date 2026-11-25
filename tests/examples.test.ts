@@ -34,6 +34,16 @@ const cases: { id: string; values: Record<string, number | string>; headline: st
   { id: 'speed', values: { value: 100, unit: 0 }, headline: '62.14', resultContains: '62.14' },
   { id: 'time', values: { value: 90, unit: 0 }, headline: '1.5', resultContains: '1.5' },
   { id: 'data-storage', values: { value: 2.5, unit: 0 }, headline: '2,560', resultContains: '2,560' },
+  { id: 'debt-payoff', values: { balance: 5000, rate: 18, payment: 200 }, headline: 'Debt-free in 32 months', resultContains: 'Debt-free in 32 months' },
+  { id: 'credit-card-payoff', values: { balance: 1000, rate: 24, payment: 50 }, headline: 'Debt-free in 26 months', resultContains: 'Debt-free in 26 months' },
+  { id: 'personal-loan', values: { principal: 10000, rate: 12, years: 1 }, headline: '$888.49 / month', resultContains: '$888.49' },
+  { id: 'auto-loan', values: { price: 25000, down: 5000, rate: 6, years: 5 }, headline: '$386.66 / month', resultContains: '$386.66' },
+  { id: 'investment-growth', values: { principal: 1000, monthlyContribution: 100, rate: 7, years: 10, compounding: 12 }, headline: '$19,318.14', resultContains: '$19,318.14' },
+  { id: 'dividend', values: { shares: 100, price: 50, dividend: 2 }, headline: '$200.00 per year', resultContains: '$200.00 per year' },
+  { id: 'emergency-fund', values: { expenses: 2000, months: 6 }, headline: '$12,000.00', resultContains: '$12,000.00' },
+  { id: 'net-worth', values: { cash: 5000, investments: 20000, property: 250000, otherAssets: 10000, mortgage: 180000, loans: 10000, cards: 2000 }, headline: '$93,000.00', resultContains: '$93,000.00' },
+  { id: 'rent-vs-buy', values: { rent: 1500, price: 250000, down: 50000, rate: 6, years: 30, stay: 7, maintenance: 1, appreciation: 3, buyCost: 2, sellCost: 6 }, headline: 'Buying costs $62,517.10 less over 7 years', resultContains: 'Buying costs $62,517.10 less' },
+  { id: 'inflation-impact', values: { principal: 100, rate: 3, years: 10 }, headline: 'You will need $134.39', resultContains: '$134.39' },
 ]
 
 describe('worked examples match the calculators', () => {
