@@ -32,7 +32,7 @@ export function InfoPage({ kind }: InfoPageProps) {
   return (
     <ContentPage title={title} description={intro}>
       {kind === 'about' && <>
-        <p>ExoCalcHub is a free online calculator platform with 39 calculators for everyday decisions. You can work out health numbers such as body mass index and daily calories, money questions such as loan payments and savings growth, everyday maths such as percentages and averages, and unit conversions such as metres to feet or Celsius to Fahrenheit — all without creating an account.</p>
+        <p>ExoCalcHub is a free online calculator platform with 64 calculators for everyday decisions. You can work out health numbers such as body mass index and daily calories, money questions such as loan payments and savings growth, everyday maths such as percentages and averages, and unit conversions such as metres to feet or Celsius to Fahrenheit — all without creating an account.</p>
         <h2>What it helps with</h2>
         <p>The tools are built for the small calculations that come up in real life: checking whether a loan fits your budget, planning what to save each month, converting a recipe or a speed limit while travelling, or understanding a health number before a check-up. Each calculator asks only for the numbers it needs and shows the result with the steps behind it, so you can see how the answer was reached.</p>
         <h2>How to use the calculators</h2>
