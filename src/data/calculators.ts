@@ -55,7 +55,11 @@ const n = (value: number, digits = 2) => value.toLocaleString(undefined, { maxim
 // n() deliberately keeps only a maximum, so money() sets a minimum too.
 const money = (value: number) => value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const field = (id: string, label: string, unit: string, min = 0, max?: number): CalculatorField => ({ id, label, unit, min, max, step: 'any' })
-const selectField = (id: string, label: string, options: { value: number; label: string }[]): CalculatorField => ({ id, label, type: 'select', options, min: 0, max: options.length - 1, defaultValue: String(options[0].value) })
+// A select's valid values are exactly its options, so it carries no
+// numeric bounds: min/max here would be index bounds (options.length − 1),
+// not value bounds, and no validator or form control may compare an option
+// value against them. (Matches activityField, which also sets no min/max.)
+const selectField = (id: string, label: string, options: { value: number; label: string }[]): CalculatorField => ({ id, label, type: 'select', options, defaultValue: String(options[0].value) })
 const sexField = (): CalculatorField => selectField('sex', 'Sex', [{ value: 1, label: 'Male' }, { value: 0, label: 'Female' }])
 const activityLevels = [
   { value: 1.2, label: 'Sedentary' },

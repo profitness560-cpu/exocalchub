@@ -8,6 +8,11 @@ import type { Calculator } from '../data/calculators'
 // this, a shared link like ?unit=0.5 (in range 0–1, but not an option)
 // would be accepted and silently treated as the truthy option, and a
 // field with non-contiguous options would accept values between them.
+// Numeric bounds (min/max) do NOT apply to selects: the permitted values
+// are the options themselves, and option values are data, not indexes —
+// a bound derived from the option count (e.g. max = options.length − 1)
+// would reject valid options whose values exceed it (Monthly compounding
+// = 12, a 70% exercise intensity, 6 sleep cycles).
 // The 'expression' field (Scientific, dedicated page) passes its raw text
 // through to the safe parser; it is never executed. Other free-text fields
 // (type 'text', e.g. the Average number list) also pass their raw text
@@ -45,12 +50,13 @@ export function validateFieldValues(
     }
     const value = Number(raw)
     if (!Number.isFinite(value)) nextErrors[field.id] = 'Enter a valid number.'
-    else if (
-      field.type === 'select' &&
-      !field.options?.some((option) => option.value === value)
-    )
-      nextErrors[field.id] = 'Select a valid option.'
-    else if (field.min !== undefined && value < field.min)
+    else if (field.type === 'select') {
+      // A select's valid values are exactly its options: membership is the
+      // whole check. Numeric bounds (min/max) do not apply here — the option
+      // values are the data, not indexes into it.
+      if (!field.options?.some((option) => option.value === value)) nextErrors[field.id] = 'Select a valid option.'
+      else numeric[field.id] = value
+    } else if (field.min !== undefined && value < field.min)
       nextErrors[field.id] = `Must be at least ${field.min}.`
     else if (field.max !== undefined && value > field.max)
       nextErrors[field.id] = `Must be no more than ${field.max}.`

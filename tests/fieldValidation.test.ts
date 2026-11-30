@@ -95,3 +95,129 @@ describe('shared-link select validation', () => {
     expect(validateFieldValues(loan, partial).errors.years).toBeDefined()
   })
 })
+
+describe('select-field validation: option values are data, not indexes', () => {
+  // Regression: the select helper used to set max = options.length − 1 (an
+  // index bound) and the validator compared option VALUES against it, so
+  // any dropdown whose option values exceeded the option count rejected
+  // valid selections with "Must be no more than N." Five calculators were
+  // affected. Every option below used to fail except the ones noted.
+  const investmentGrowth = calculatorMap.get('investment-growth')!
+  const targetHeartRate = calculatorMap.get('target-heart-rate')!
+  const sleepCycles = calculatorMap.get('sleep-cycles')!
+  const metMinutes = calculatorMap.get('met-minutes')!
+  const caloriesBurned = calculatorMap.get('calories-burned')!
+
+  const validateAndCalculate = (calculator: Calculator, values: Record<string, string>) => {
+    const { numeric, errors } = validateFieldValues(calculator, values)
+    expect(errors).toEqual({})
+    return calculator.calculate(numeric)
+  }
+
+  it('accepts every compounding option on Investment Growth, including values above the option count', () => {
+    const base = { principal: '1000', monthlyContribution: '100', rate: '7', years: '10' }
+    // 3 options; Monthly (12) and Quarterly (4) both exceed the old index
+    // bound of 2, so both used to fail with "Must be no more than 2."
+    for (const compounding of ['12', '4', '1']) {
+      const { numeric, errors } = validateFieldValues(investmentGrowth, { ...base, compounding })
+      expect(errors).toEqual({})
+      expect(numeric.compounding).toBe(Number(compounding))
+    }
+  })
+
+  it('accepts every intensity option on Target Heart Rate', () => {
+    // 5 options, values 50–85 — all exceed the old index bound of 4, so
+    // the calculator could never produce a result.
+    for (const intensity of ['50', '60', '70', '80', '85']) {
+      const { numeric, errors } = validateFieldValues(targetHeartRate, { age: '40', resting: '60', intensity })
+      expect(errors).toEqual({})
+      expect(numeric.intensity).toBe(Number(intensity))
+    }
+  })
+
+  it('accepts every cycle option on Sleep Cycles', () => {
+    // 3 options, values 4–6 — all exceed the old index bound of 2, so the
+    // calculator could never produce a result.
+    for (const cycles of ['4', '5', '6']) {
+      const { numeric, errors } = validateFieldValues(sleepCycles, { wakeHour: '7', wakeMinute: '0', cycles })
+      expect(errors).toEqual({})
+      expect(numeric.cycles).toBe(Number(cycles))
+    }
+  })
+
+  it('accepts every activity option on MET Minutes, including the default', () => {
+    // 3 options, values 3.3/6/9.8 — all exceed the old index bound of 2,
+    // so even the default could never produce a result.
+    for (const activity of ['3.3', '6', '9.8']) {
+      const { numeric, errors } = validateFieldValues(metMinutes, { activity, minutes: '30', days: '5' })
+      expect(errors).toEqual({})
+      expect(numeric.activity).toBe(Number(activity))
+    }
+  })
+
+  it('accepts every activity option on Calories Burned, not just the default', () => {
+    // 5 options; only Walking (3.5) was within the old index bound of 4.
+    // Running, Cycling, Swimming and Weight training all used to fail.
+    for (const activity of ['3.5', '9.8', '7.5', '8', '6']) {
+      const { numeric, errors } = validateFieldValues(caloriesBurned, { activity, weight: '70', duration: '30' })
+      expect(errors).toEqual({})
+      expect(numeric.activity).toBe(Number(activity))
+    }
+  })
+
+  it('calculates the worked example for Investment Growth with monthly compounding', () => {
+    // The page's own worked example uses monthly compounding and claims
+    // $19,318.14 — it could not be reproduced on the live page before.
+    const monthly = validateAndCalculate(investmentGrowth, { principal: '1000', monthlyContribution: '100', rate: '7', years: '10', compounding: '12' })
+    expect(monthly.headline).toBe('$19,318.14')
+    const quarterly = validateAndCalculate(investmentGrowth, { principal: '5000', monthlyContribution: '200', rate: '8', years: '5', compounding: '4' })
+    expect(quarterly.headline).toBe('$22,008.16')
+    const annually = validateAndCalculate(investmentGrowth, { principal: '1000', monthlyContribution: '0', rate: '10', years: '1', compounding: '1' })
+    expect(annually.headline).toBe('$1,100.00')
+  })
+
+  it('calculates a target heart rate for every intensity', () => {
+    const result = validateAndCalculate(targetHeartRate, { age: '40', resting: '60', intensity: '70' })
+    expect(result.headline).toBe('144 bpm')
+    expect(result.details.join(' ')).toContain('Heart rate reserve: 120 bpm')
+  })
+
+  it('calculates a bedtime for every sleep-cycle option', () => {
+    expect(validateAndCalculate(sleepCycles, { wakeHour: '7', wakeMinute: '0', cycles: '5' }).headline).toBe('11:15 PM')
+    expect(validateAndCalculate(sleepCycles, { wakeHour: '7', wakeMinute: '0', cycles: '6' }).headline).toBe('9:45 PM')
+    expect(validateAndCalculate(sleepCycles, { wakeHour: '7', wakeMinute: '0', cycles: '4' }).headline).toBe('12:45 AM')
+  })
+
+  it('calculates MET-minutes for every activity option', () => {
+    expect(validateAndCalculate(metMinutes, { activity: '3.3', minutes: '30', days: '5' }).headline).toBe('495 MET-minutes/week')
+    expect(validateAndCalculate(metMinutes, { activity: '9.8', minutes: '30', days: '3' }).headline).toBe('882 MET-minutes/week')
+    expect(validateAndCalculate(metMinutes, { activity: '6', minutes: '30', days: '5' }).headline).toBe('900 MET-minutes/week')
+  })
+
+  it('calculates calories burned for every activity option', () => {
+    expect(validateAndCalculate(caloriesBurned, { activity: '9.8', weight: '70', duration: '30' }).headline).toBe('343 kcal')
+    expect(validateAndCalculate(caloriesBurned, { activity: '3.5', weight: '70', duration: '30' }).headline).toBe('123 kcal')
+  })
+
+  it('still rejects genuinely invalid selections on the affected dropdowns', () => {
+    // Numeric but not an option — including values inside the old index
+    // range, which the membership check (not min/max) must reject.
+    expect(validateFieldValues(investmentGrowth, { principal: '1000', monthlyContribution: '100', rate: '7', years: '10', compounding: '2' }).errors.compounding).toBe('Select a valid option.')
+    expect(validateFieldValues(targetHeartRate, { age: '40', resting: '60', intensity: '55' }).errors.intensity).toBe('Select a valid option.')
+    expect(validateFieldValues(sleepCycles, { wakeHour: '7', wakeMinute: '0', cycles: '7' }).errors.cycles).toBe('Select a valid option.')
+    expect(validateFieldValues(metMinutes, { activity: '5', minutes: '30', days: '5' }).errors.activity).toBe('Select a valid option.')
+    expect(validateFieldValues(caloriesBurned, { activity: '4', weight: '70', duration: '30' }).errors.activity).toBe('Select a valid option.')
+    // Non-numeric and empty are still rejected.
+    expect(validateFieldValues(investmentGrowth, { principal: '1000', monthlyContribution: '100', rate: '7', years: '10', compounding: 'banana' }).errors.compounding).toBe('Enter a valid number.')
+    expect(validateFieldValues(investmentGrowth, { principal: '1000', monthlyContribution: '100', rate: '7', years: '10', compounding: '' }).errors.compounding).toBe('Enter compounding.')
+  })
+
+  it('keeps previously working selects working', () => {
+    const protein = calculatorMap.get('protein-intake')!
+    expect(validateFieldValues(protein, { weight: '80', goal: '2' }).errors).toEqual({})
+    expect(validateFieldValues(protein, { weight: '80', goal: '0.8' }).errors).toEqual({})
+    const muscleGain = calculatorMap.get('muscle-gain-rate')!
+    expect(validateFieldValues(muscleGain, { weight: '70', experience: '0.375' }).errors).toEqual({})
+    expect(validateFieldValues(vat, { mode: '1', principal: '120', rate: '20' }).errors).toEqual({})
+  })
+})
