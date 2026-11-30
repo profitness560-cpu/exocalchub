@@ -69,6 +69,39 @@ const cases: { id: string; values: Record<string, number | string>; headline: st
   { id: 'diabetes-risk', values: { age: 50, bmi: 28, waist: 100, activity: 0, family: 1 }, headline: 'Slightly elevated risk — 11 points', resultContains: 'Slightly elevated risk — 11 points' },
   { id: 'met-minutes', values: { activity: 3.3, minutes: 30, days: 5 }, headline: '495 MET-minutes/week', resultContains: '495 MET-minutes/week' },
   { id: 'recovery-heart-rate', values: { peak: 175, after: 145 }, headline: '30 bpm drop — Excellent recovery', resultContains: '30 bpm drop — Excellent recovery' },
+  { id: 'gpa', values: { scale: 4, grade1: 4, credits1: 3, grade2: 3, credits2: 3, grade3: 4, credits3: 4, grade4: 2, credits4: 3 }, headline: '3.31 GPA', resultContains: '3.31 GPA' },
+  { id: 'cgpa', values: { scale: 4, gpa1: 3.5, credits1: 15, gpa2: 3.8, credits2: 15, gpa3: 3.2, credits3: 12, gpa4: 3.6, credits4: 18 }, headline: '3.55 CGPA', resultContains: '3.55 CGPA' },
+  { id: 'grade', values: { earned: 85, total: 100, scale: 0 }, headline: 'B — 85%', resultContains: 'B — 85%' },
+  { id: 'final-grade', values: { current: 80, weight: 30, target: 85 }, headline: '96.67% needed on the final exam', resultContains: '96.67% needed on the final exam' },
+  { id: 'exam-score', values: { correct: 17, total: 20, marks: 5 }, headline: '85% — B', resultContains: '85% — B' },
+  { id: 'weighted-grade', values: { score1: 90, weight1: 30, score2: 80, weight2: 25, score3: 95, weight3: 20, score4: 70, weight4: 15, score5: 85, weight5: 10 }, headline: '85%', resultContains: '85%' },
+  { id: 'grade-point-converter', values: { value: 3.5, fromScale: 4, toScale: 10 }, headline: '8.75 on the 10 scale', resultContains: '8.75 on the 10 scale' },
+  { id: 'percentage-grade', values: { earned: 85, total: 100, scale: 0 }, headline: '85% — B', resultContains: '85% — B' },
+  { id: 'class-rank', values: { gpa: 3.8, average: 3.0, size: 200 }, headline: 'Estimated rank 11 of 200', resultContains: 'Estimated rank 11 of 200' },
+  { id: 'attendance', values: { attended: 25, total: 30, target: 75 }, headline: '83.33% attendance', resultContains: '83.33% attendance' },
+  { id: 'study-time', values: { topics: 6, minutesPerTopic: 45 }, headline: '4.5 hours', resultContains: '4.5 hours' },
+  { id: 'study-schedule', values: { hours: 10, days: 5 }, headline: '2 hours per day', resultContains: '2 hours per day' },
+  { id: 'reading-speed', values: { words: 1200, minutes: 6 }, headline: '200 words per minute', resultContains: '200 words per minute' },
+  { id: 'reading-time', values: { words: 37500, wpm: 250 }, headline: '2 hours 30 minutes', resultContains: '2 hours 30 minutes' },
+  { id: 'word-count', values: { text: 'The quick brown fox jumps over the lazy dog' }, headline: '9 words', resultContains: '9 words' },
+  { id: 'typing-speed', values: { words: 300, minutes: 5, errors: 6 }, headline: '60 words per minute', resultContains: '60 words per minute' },
+  { id: 'learning-progress', values: { completed: 8, total: 12, hoursPerModule: 3 }, headline: '66.67% complete', resultContains: '66.67% complete' },
+  { id: 'course-grade', values: { assignAvg: 90, assignWeight: 30, quizAvg: 85, quizWeight: 20, examAvg: 88, examWeight: 40, partAvg: 95, partWeight: 10 }, headline: '88.7%', resultContains: '88.7%' },
+  { id: 'semester-gpa', values: { cgpa: 3.2, completedCredits: 30, grade1: 4, credits1: 3, grade2: 3, credits2: 3, grade3: 4, credits3: 4, grade4: 2, credits4: 3 }, headline: 'Semester GPA 3.31 — new CGPA 3.23', resultContains: 'Semester GPA 3.31 — new CGPA 3.23' },
+  { id: 'cumulative-gpa', values: { scale: 4, grade1: 4, credits1: 3, grade2: 3, credits2: 3, grade3: 4, credits3: 4, grade4: 2, credits4: 3, grade5: 3, credits5: 4, grade6: 4, credits6: 3 }, headline: '3.35', resultContains: '3.35' },
+  { id: 'credit-hours', values: { credits1: 3, credits2: 4, credits3: 3, credits4: 5 }, headline: '15 credit hours', resultContains: '15 credit hours' },
+  { id: 'graduation-progress', values: { earned: 75, required: 120, perSemester: 15 }, headline: '62.5% complete', resultContains: '62.5% complete' },
+  { id: 'scholarship-budget', values: { totalCost: 40000, scholarship: 20000, otherAid: 8000, years: 4 }, headline: '$12,000.00 still needed', resultContains: '$12,000.00 still needed' },
+  { id: 'student-loan-repayment', values: { principal: 20000, rate: 6, years: 10 }, headline: '$222.04 / month', resultContains: '$222.04' },
+  { id: 'tuition-cost', values: { costPerCredit: 400, credits: 30, fees: 1000, years: 4 }, headline: '$52,000.00', resultContains: '$52,000.00' },
+  { id: 'education-savings', values: { principal: 1000, monthlyContributions: 200, rate: 5, years: 10 }, headline: '$32,685.35', resultContains: '$32,685.35' },
+  { id: 'sample-size', values: { population: 10000, confidence: 1.96, margin: 5 }, headline: '370 people', resultContains: '370 people' },
+  { id: 'scientific-notation', values: { value: 1500000, exponent: 0, mode: 0 }, headline: '1.5 × 10^6', resultContains: '1.5 × 10^6' },
+  { id: 'equation-solver', values: { a: 2, b: 3, c: 7 }, headline: 'x = 2', resultContains: 'x = 2' },
+  { id: 'quadratic-equation', values: { a: 1, b: -5, c: 6 }, headline: 'x = 2 or x = 3', resultContains: 'x = 2 or x = 3' },
+  { id: 'algebra', values: { expression: '2x^2 + 3x - 5', x: 2 }, headline: '9', resultContains: '9' },
+  { id: 'geometry', values: { shape: 0, radius: 5, length: 0, width: 0, base: 0, height: 0, side: 0 }, headline: '78.54 cm²', resultContains: '78.54 cm²' },
+  { id: 'probability', values: { mode: 2, p: 0, p2: 0, n: 10, r: 3 }, headline: '120 combinations', resultContains: '120 combinations' },
 ]
 
 describe('worked examples match the calculators', () => {
@@ -93,5 +126,36 @@ describe('worked examples match the calculators', () => {
     expect(calculator.example.result).toContain('36 years')
     // And the calculator itself still returns a well-formed age for those inputs today.
     expect(calculator.calculate({ birthYear: 1990, birthMonth: 6, birthDay: 15 }).headline).toMatch(/^\d+ years$/)
+  })
+
+  it('exam-countdown: worked example is correct for its stated reference date', () => {
+    const calculator = calculatorMap.get('exam-countdown')!
+    // The example is anchored to an exam on 15 December 2026 with reference date 20 November 2026.
+    expect(calculator.example.inputs).toContain('20 November 2026')
+    // Days from the reference date to the exam, computed independently of the calculator.
+    const reference = new Date(2026, 10, 20)
+    const exam = new Date(2026, 11, 15)
+    const expected = Math.round((exam.getTime() - reference.getTime()) / 86400000)
+    expect(expected).toBe(25)
+    expect(calculator.example.result).toContain('25 days to go')
+    // And the calculator itself still returns a well-formed countdown for those inputs today.
+    expect(calculator.calculate({ examDay: 15, examMonth: 12, examYear: 2026 }).headline).toMatch(/days to go|the exam is today|has already passed/)
+  })
+
+  it('assignment-deadline: worked example is correct for its stated reference date', () => {
+    const calculator = calculatorMap.get('assignment-deadline')!
+    // The example is anchored to a deadline of 15 December 2026 with reference date 20 November 2026.
+    expect(calculator.example.inputs).toContain('20 November 2026')
+    // Days from the reference date to the deadline, computed independently of the calculator.
+    const reference = new Date(2026, 10, 20)
+    const deadline = new Date(2026, 11, 15)
+    const days = Math.round((deadline.getTime() - reference.getTime()) / 86400000)
+    expect(days).toBe(25)
+    // Pages left (50 − 10 = 40) spread over those 25 days.
+    const daily = (50 - 10) / days
+    expect(daily).toBe(1.6)
+    expect(calculator.example.result).toContain('1.6 pages per day')
+    // And the calculator itself still returns a well-formed daily target for those inputs today.
+    expect(calculator.calculate({ deadlineDay: 15, deadlineMonth: 12, deadlineYear: 2026, totalPages: 50, pagesCompleted: 10 }).headline).toMatch(/pages per day|Deadline today|has already passed/)
   })
 })

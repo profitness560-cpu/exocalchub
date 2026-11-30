@@ -150,8 +150,8 @@ describe('Phase 3 corrective actions', () => {
     const { categories, visibleCategories } = await import('../src/data/categories')
     // All six definitions still exist in the project architecture.
     expect(categories.map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'conversion'])
-    // Only the four categories that have calculators are visible.
-    expect(visibleCategories(calculators).map((c) => c.id)).toEqual(['finance', 'health', 'math', 'conversion'])
-    expect(visibleCategories(calculators).length).toBe(4)
+    // Only the five categories that have calculators are visible.
+    expect(visibleCategories(calculators).map((c) => c.id)).toEqual(['finance', 'health', 'math', 'education', 'conversion'])
+    expect(visibleCategories(calculators).length).toBe(5)
   })
 })
