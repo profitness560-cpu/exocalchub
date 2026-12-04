@@ -42,7 +42,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BKKP2XO6WOEc3kXOIlr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'sha256-rPBvNPC1YuUtNnZ3WySMPMqVRg52FSPEBL864dczfbg='; img-src 'self' data:; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BKKP2XO6WOEc3kXOIlr2ZoY83hamalKjPY9xBcbXVuw=' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'sha256-rPBvNPC1YuUtNnZ3WySMPMqVRg52FSPEBL864dczfbg=' 'sha256-JmFUouxzz+44hosYUCVlZh1uqf2oLqVROp007HJmiwk='; img-src 'self' data:; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
