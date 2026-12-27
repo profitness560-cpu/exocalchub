@@ -18,6 +18,21 @@ describe('security headers (F5-01, F5-04)', () => {
     expect(csp).not.toContain('unsafe-eval')
   })
 
+  it('allows Google measurement pixels and regional collection (GA4 fix, 2026-12-27)', () => {
+    const csp = toml.match(/Content-Security-Policy = "([^"]+)"/)?.[1] ?? ''
+    // Tag Manager container diagnostics (2026-12-27) reported the CSP
+    // blocking img-src https://www.googletagmanager.com, so the Google
+    // tag's measurement pixel never loaded and GA4 Realtime stayed 0.
+    expect(csp).toContain(
+      "img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com",
+    )
+    // gtag beacons may go to the regional GA4 collection endpoints.
+    expect(csp).toContain('https://analytics.google.com')
+    expect(csp).toContain('https://region1.google-analytics.com')
+    expect(csp).not.toContain('unsafe-inline')
+    expect(csp).not.toContain('unsafe-eval')
+  })
+
   it('allows the Google tag inline code by hash only (GA4 fix, 2026-11-21)', () => {
     const csp = toml.match(/Content-Security-Policy = "([^"]+)"/)?.[1] ?? ''
     // The Google tag runs its container code as inline script/style in a
