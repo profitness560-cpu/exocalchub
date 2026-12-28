@@ -44,8 +44,13 @@ export function initGA(): boolean {
   if (initialized) return true
   if (!MEASUREMENT_ID) return false
   window.dataLayer = window.dataLayer ?? []
-  window.gtag = (...args: unknown[]) => {
-    window.dataLayer!.push(args)
+  // gtag.js only processes commands pushed as the `arguments` object (the
+  // standard Google snippet). Pushing a plain rest-args Array is silently
+  // ignored: the tag loads but sends no hits (Tag Assistant 2026-12-28:
+  // "No hits were sent by this tag", dataLayer showed only gtm.load).
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments)
   }
   const script = document.createElement('script')
   script.async = true
