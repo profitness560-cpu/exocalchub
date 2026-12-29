@@ -5,8 +5,8 @@ const words = (text: string) => text.split(/\s+/).filter(Boolean).length
 const BANNED_QUESTIONS = ['Are the results exact?', 'How are results calculated?']
 
 describe('calculator content (AdSense content improvements)', () => {
-  it('covers all 177 calculators', () => {
-    expect(calculators).toHaveLength(177)
+  it('covers all 206 calculators', () => {
+    expect(calculators).toHaveLength(206)
   })
 
   for (const calculator of calculators) {
