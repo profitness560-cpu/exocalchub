@@ -131,7 +131,9 @@ describe('batch 4: speed distance time conditional validation (regression)', () 
     expect(validate({ mode: '0', distance: '0', time: '2' }).errors.distance).toBe('Enter a distance above zero.')
     expect(validate({ mode: '0', distance: '100', time: '0' }).errors.time).toBe('Enter a time above zero.')
     expect(validate({ mode: '0', distance: '-5', time: '2' }).errors.distance).toBeTruthy()
+    expect(validate({ mode: '0', distance: '100', time: '-2' }).errors.time).toBeTruthy()
     expect(validate({ mode: '0', distance: 'abc', time: '2' }).errors.distance).toBe('Enter a valid number.')
+    expect(validate({ mode: '0', distance: '100', time: 'abc' }).errors.time).toBe('Enter a valid number.')
   })
 
   it('solve for distance requires speed and time only (no incorrect zero)', () => {
@@ -145,7 +147,10 @@ describe('batch 4: speed distance time conditional validation (regression)', () 
     expect(validate({ mode: '1', speed: '', time: '2' }).errors.speed).toBe('Enter speed.')
     expect(validate({ mode: '1', speed: '0', time: '2' }).errors.speed).toBe('Enter a speed above zero.')
     expect(validate({ mode: '1', speed: '50', time: '0' }).errors.time).toBe('Enter a time above zero.')
+    expect(validate({ mode: '1', speed: '-50', time: '2' }).errors.speed).toBeTruthy()
     expect(validate({ mode: '1', speed: '50', time: '-1' }).errors.time).toBeTruthy()
+    expect(validate({ mode: '1', speed: 'abc', time: '2' }).errors.speed).toBe('Enter a valid number.')
+    expect(validate({ mode: '1', speed: '50', time: 'abc' }).errors.time).toBe('Enter a valid number.')
   })
 
   it('solve for time requires distance and speed only (no incorrect zero)', () => {
@@ -159,6 +164,10 @@ describe('batch 4: speed distance time conditional validation (regression)', () 
     expect(validate({ mode: '2', distance: '100', speed: '' }).errors.speed).toBe('Enter speed.')
     expect(validate({ mode: '2', distance: '0', speed: '50' }).errors.distance).toBe('Enter a distance above zero.')
     expect(validate({ mode: '2', distance: '100', speed: '0' }).errors.speed).toBe('Enter a speed above zero.')
+    expect(validate({ mode: '2', distance: '-100', speed: '50' }).errors.distance).toBeTruthy()
+    expect(validate({ mode: '2', distance: '100', speed: '-50' }).errors.speed).toBeTruthy()
+    expect(validate({ mode: '2', distance: 'abc', speed: '50' }).errors.distance).toBe('Enter a valid number.')
+    expect(validate({ mode: '2', distance: '100', speed: 'abc' }).errors.speed).toBe('Enter a valid number.')
   })
 
   it('calculate() itself refuses missing/zero inputs in every mode', () => {
@@ -166,6 +175,9 @@ describe('batch 4: speed distance time conditional validation (regression)', () 
       { mode: 0, distance: 0, time: 2 }, { mode: 0, distance: 100, time: 0 },
       { mode: 1, speed: 0, time: 2 }, { mode: 1, speed: 50, time: 0 },
       { mode: 2, distance: 0, speed: 50 }, { mode: 2, distance: 100, speed: 0 },
+      { mode: 0, distance: -100, time: 2 }, { mode: 0, distance: 100, time: Number.NaN },
+      { mode: 1, speed: -50, time: 2 }, { mode: 1, speed: 50, time: Number.NaN },
+      { mode: 2, distance: -100, speed: 50 }, { mode: 2, distance: 100, speed: Number.NaN },
     ]) {
       const result = sdt.calculate(values)
       expect(result.headline).toBe('Invalid result')
