@@ -115,3 +115,73 @@ describe('batch 4: field validation', () => {
     expect(validateFieldValues(steps, { mode: '7', value: '10000', stride: '76.2' }).errors.mode).toBeTruthy()
   })
 })
+
+describe('batch 4: speed distance time conditional validation (regression)', () => {
+  const sdt = get('speed-distance-time')
+  const validate = (values: Record<string, string>) => validateFieldValues(sdt, values)
+
+  it('solve for speed requires distance and time only', () => {
+    const ok = validate({ mode: '0', distance: '100', time: '2', speed: '' })
+    expect(ok.errors).toEqual({})
+    expect(sdt.calculate(ok.numeric).headline).toBe('50 km/h')
+    // Solved-for field is ignored even if it holds a stray value.
+    expect(validate({ mode: '0', distance: '100', time: '2', speed: '999' }).errors).toEqual({})
+    expect(validate({ mode: '0', distance: '', time: '2' }).errors.distance).toBe('Enter distance.')
+    expect(validate({ mode: '0', distance: '100', time: '' }).errors.time).toBe('Enter time.')
+    expect(validate({ mode: '0', distance: '0', time: '2' }).errors.distance).toBe('Enter a distance above zero.')
+    expect(validate({ mode: '0', distance: '100', time: '0' }).errors.time).toBe('Enter a time above zero.')
+    expect(validate({ mode: '0', distance: '-5', time: '2' }).errors.distance).toBeTruthy()
+    expect(validate({ mode: '0', distance: 'abc', time: '2' }).errors.distance).toBe('Enter a valid number.')
+  })
+
+  it('solve for distance requires speed and time only (no incorrect zero)', () => {
+    const ok = validate({ mode: '1', speed: '50', time: '2', distance: '' })
+    expect(ok.errors).toEqual({})
+    expect(sdt.calculate(ok.numeric).headline).toBe('100 km')
+    expect(validate({ mode: '1', speed: '50', time: '2', distance: '999' }).errors).toEqual({})
+    // Regression: time used to be optional in this mode, so an empty time
+    // silently produced "0 km".
+    expect(validate({ mode: '1', speed: '50', time: '' }).errors.time).toBe('Enter time.')
+    expect(validate({ mode: '1', speed: '', time: '2' }).errors.speed).toBe('Enter speed.')
+    expect(validate({ mode: '1', speed: '0', time: '2' }).errors.speed).toBe('Enter a speed above zero.')
+    expect(validate({ mode: '1', speed: '50', time: '0' }).errors.time).toBe('Enter a time above zero.')
+    expect(validate({ mode: '1', speed: '50', time: '-1' }).errors.time).toBeTruthy()
+  })
+
+  it('solve for time requires distance and speed only (no incorrect zero)', () => {
+    const ok = validate({ mode: '2', distance: '100', speed: '50', time: '' })
+    expect(ok.errors).toEqual({})
+    expect(sdt.calculate(ok.numeric).headline).toBe('2 hours')
+    expect(validate({ mode: '2', distance: '100', speed: '50', time: '999' }).errors).toEqual({})
+    // Regression: distance and speed used to be optional in this mode, so
+    // missing inputs silently produced "0 hours" / an invalid result.
+    expect(validate({ mode: '2', distance: '', speed: '50' }).errors.distance).toBe('Enter distance.')
+    expect(validate({ mode: '2', distance: '100', speed: '' }).errors.speed).toBe('Enter speed.')
+    expect(validate({ mode: '2', distance: '0', speed: '50' }).errors.distance).toBe('Enter a distance above zero.')
+    expect(validate({ mode: '2', distance: '100', speed: '0' }).errors.speed).toBe('Enter a speed above zero.')
+  })
+
+  it('calculate() itself refuses missing/zero inputs in every mode', () => {
+    for (const values of [
+      { mode: 0, distance: 0, time: 2 }, { mode: 0, distance: 100, time: 0 },
+      { mode: 1, speed: 0, time: 2 }, { mode: 1, speed: 50, time: 0 },
+      { mode: 2, distance: 0, speed: 50 }, { mode: 2, distance: 100, speed: 0 },
+    ]) {
+      const result = sdt.calculate(values)
+      expect(result.headline).toBe('Invalid result')
+      expect(result.headline).not.toMatch(/^0 /)
+    }
+  })
+
+  it('other conditional fields keep their behaviour (single-value requiredWhen)', () => {
+    const ratio = get('ratio')
+    // Simplify mode: known value not required.
+    expect(validateFieldValues(ratio, { mode: '1', a: '2', b: '3', c: '' }).errors).toEqual({})
+    // Scale mode: known value required.
+    expect(validateFieldValues(ratio, { mode: '0', a: '2', b: '3', c: '' }).errors.c).toBeTruthy()
+    const bodyFat = calculatorMap.get('body-fat')!
+    const male = { waist: '90', neck: '40', hip: '', height: '178', sex: '1' }
+    expect(validateFieldValues(bodyFat, male).errors).toEqual({})
+    expect(validateFieldValues(bodyFat, { ...male, sex: '0' }).errors.hip).toBeTruthy()
+  })
+})
