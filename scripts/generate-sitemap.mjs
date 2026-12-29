@@ -7,7 +7,7 @@
  *
  * The sitemap lists only valid, canonical, indexable URLs:
  *  - the home page
- *  - all 99 calculator pages
+ *  - all 111 calculator pages
  *  - the 5 information pages
  * It deliberately excludes the 404 page and any URL with a query string.
  *
@@ -42,9 +42,9 @@ const calculatorPaths = [
 ].sort()
 
 // Fail loudly instead of shipping a short sitemap if a calculator is missed.
-if (calculatorPaths.length !== 99) {
+if (calculatorPaths.length !== 111) {
   console.error(
-    `Expected 99 calculator paths, found ${calculatorPaths.length}: ${calculatorPaths.join(', ')}`,
+    `Expected 111 calculator paths, found ${calculatorPaths.length}: ${calculatorPaths.join(', ')}`,
   )
   process.exit(1)
 }

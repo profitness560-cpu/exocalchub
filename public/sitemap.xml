@@ -3,6 +3,7 @@
   <url><loc>https://exocalchub.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://exocalchub.com/calculators/age</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/algebra</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/amortization</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/area</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/assignment-deadline</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/attendance</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -13,7 +14,10 @@
   <url><loc>https://exocalchub.com/calculators/bmr</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/body-fat</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/body-frame</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/body-surface-area</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/calorie</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/calorie-deficit</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/calorie-surplus</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/calories-burned</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/cgpa</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/cholesterol-ratio</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -53,6 +57,7 @@
   <url><loc>https://exocalchub.com/calculators/loan</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/macro-split</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/met-minutes</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/monthly-budget</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/mortgage</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/muscle-gain-rate</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/net-worth</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -72,6 +77,7 @@
   <url><loc>https://exocalchub.com/calculators/rent-vs-buy</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/retirement</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/running-pace</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/salary-to-hourly</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/sample-size</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/savings</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/scholarship-budget</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -80,6 +86,8 @@
   <url><loc>https://exocalchub.com/calculators/semester-gpa</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/sleep-cycles</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/speed</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/speed-distance-time</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/steps-distance</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/steps-to-calories</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/student-loan-repayment</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/study-schedule</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -91,15 +99,19 @@
   <url><loc>https://exocalchub.com/calculators/tuition-cost</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/typing-speed</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/vat</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/visceral-fat</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/vo2-max</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/volume</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/waist-to-height</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/waist-to-hip</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/water-intake</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/weight</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/weight-gain-timeline</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/weight-loss-timeline</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/weighted-grade</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/weightlifting-plate</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/word-count</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/workout-volume</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://exocalchub.com/privacy</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://exocalchub.com/terms</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
