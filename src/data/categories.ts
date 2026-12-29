@@ -39,6 +39,12 @@ export const categories: Category[] = [
     icon: '📚',
   },
   {
+    id: 'construction',
+    name: 'Construction',
+    description: 'Concrete, roofing, flooring and building material estimators.',
+    icon: '🏗️',
+  },
+  {
     id: 'conversion',
     name: 'Conversion',
     description: 'Unit and measurement converters.',

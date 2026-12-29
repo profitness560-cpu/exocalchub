@@ -6,7 +6,7 @@ import './CalculatorContent.css'
  * Supporting content for a calculator page: a plain-language explanation,
  * a worked example with the calculator's real inputs and arithmetic, and
  * calculator-specific FAQs. Used by the generic CalculatorPage and by the
- * dedicated BMI, Mortgage and Scientific pages so all 111 calculators show
+ * dedicated BMI, Mortgage and Scientific pages so all 146 calculators show
  * the same depth of content.
  */
 export function CalculatorContent({ calculator }: { calculator: Calculator }) {
