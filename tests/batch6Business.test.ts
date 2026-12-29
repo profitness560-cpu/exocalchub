@@ -30,8 +30,8 @@ describe('batch 6 business: registration and URLs', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
   })
 
-  it('counts 177 calculators (146 before + 31 new), 31 in Business', () => {
-    expect(calculators).toHaveLength(177)
+  it('counts 206 calculators (177 before + 29 new), 31 in Business', () => {
+    expect(calculators).toHaveLength(206)
     expect(calculators.filter((c) => c.category === 'business')).toHaveLength(31)
     expect(categories.some((c) => c.id === 'business')).toBe(true)
     expect(visibleCategories(calculators).some((c) => c.id === 'business')).toBe(true)

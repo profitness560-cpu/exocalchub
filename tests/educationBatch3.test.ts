@@ -68,8 +68,8 @@ describe('education batch 3: registration and URLs', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
   })
 
-  it('counts 177 calculators in total (146 before batch 6 + 31 new) with 35 in Education', () => {
-    expect(calculators).toHaveLength(177)
+  it('counts 206 calculators in total (177 before batch 7 + 29 new) with 35 in Education', () => {
+    expect(calculators).toHaveLength(206)
     expect(calculators.filter((c) => c.category === 'education')).toHaveLength(35)
   })
 })

@@ -51,6 +51,12 @@ export const categories: Category[] = [
     icon: '💼',
   },
   {
+    id: 'parenting',
+    name: 'Parenting',
+    description: 'Pregnancy, baby, child growth and family cost tools.',
+    icon: '👶',
+  },
+  {
     id: 'conversion',
     name: 'Conversion',
     description: 'Unit and measurement converters.',
