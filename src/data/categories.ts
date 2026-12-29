@@ -45,6 +45,12 @@ export const categories: Category[] = [
     icon: '🏗️',
   },
   {
+    id: 'business',
+    name: 'Business',
+    description: 'Margins, payroll, pricing, marketing and operations tools.',
+    icon: '💼',
+  },
+  {
     id: 'conversion',
     name: 'Conversion',
     description: 'Unit and measurement converters.',
