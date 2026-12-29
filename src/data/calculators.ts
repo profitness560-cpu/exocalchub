@@ -35,12 +35,17 @@ export interface CalculatorField {
   type?: 'select' | 'text'
   options?: { value: number; label: string }[]
   // A field with requiredWhen is only required when the named controlling
-  // field currently holds the given value (e.g. Body Fat hip is required
-  // only for Female; Ratio's known value only in scaling mode). When the
-  // condition does not hold and the field is left empty, it validates as 0
-  // and the calculation ignores it.
-  requiredWhen?: { field: string; value: number }
-  // Extra validation for free-text fields; returns an error message or null.
+  // field currently holds one of the given value(s) (e.g. Body Fat hip is
+  // required only for Female; Ratio's known value only in scaling mode;
+  // Speed Distance Time's distance in Speed and Time modes). When the
+  // condition does not hold, the field is not required and its value is
+  // ignored (validates as 0), so the solved-for field can never block or
+  // skew the calculation.
+  requiredWhen?: { field: string; value: number | number[] }
+  // Extra validation for a field's raw value; returns an error message or
+  // null. Applied to free-text fields and, after the numeric checks, to
+  // numeric fields too (e.g. Speed Distance Time requires values above
+  // zero in the two fields the chosen mode depends on).
   validate?: (raw: string) => string | null
 }
 
@@ -1578,25 +1583,33 @@ const batch4: Calculator[] = [
 },
 {
   id: 'speed-distance-time', name: 'Speed Distance Time Calculator', description: 'Solve for speed, distance or time when you know the other two.', category: 'everyday', icon: '🚗', path: '/calculators/speed-distance-time',
-  fields: [selectField('mode', 'Solve for', [{ value: 0, label: 'Speed' }, { value: 1, label: 'Distance' }, { value: 2, label: 'Time' }]), { ...field('distance', 'Distance', 'km', 0, 10000000), requiredWhen: { field: 'mode', value: 0 } }, { ...field('time', 'Time', 'hours', 0, 100000), requiredWhen: { field: 'mode', value: 0 } }, { ...field('speed', 'Speed', 'km/h', 0, 100000), requiredWhen: { field: 'mode', value: 1 } }],
+  fields: [selectField('mode', 'Solve for', [{ value: 0, label: 'Speed' }, { value: 1, label: 'Distance' }, { value: 2, label: 'Time' }]), { ...field('distance', 'Distance', 'km', 0, 10000000), requiredWhen: { field: 'mode', value: [0, 2] }, validate: (raw) => Number(raw) > 0 ? null : 'Enter a distance above zero.' }, { ...field('time', 'Time', 'hours', 0, 100000), requiredWhen: { field: 'mode', value: [0, 1] }, validate: (raw) => Number(raw) > 0 ? null : 'Enter a time above zero.' }, { ...field('speed', 'Speed', 'km/h', 0, 100000), requiredWhen: { field: 'mode', value: [1, 2] }, validate: (raw) => Number(raw) > 0 ? null : 'Enter a speed above zero.' }],
   formula: 'Speed = distance ÷ time. Distance = speed × time. Time = distance ÷ speed.',
   calculate: ({ mode, distance = 0, time = 0, speed = 0 }) => {
+    // Defensive re-check (form validation normally catches these first):
+    // each mode needs its two inputs above zero, so a missing input can
+    // never surface as an incorrect zero result.
     if (mode === 0) {
+      if (distance <= 0) return { headline: 'Invalid result', details: ['Enter a distance above zero to solve for speed.'], steps: [] }
       if (time <= 0) return { headline: 'Invalid result', details: ['Enter a time above zero to solve for speed.'], steps: [] }
       const value = distance / time
       return { headline: `${n(value)} km/h`, details: [`Average speed: ${n(value)} km/h (${n(value / 1.609344)} mph)`], steps: [`Speed = ${n(distance)} km ÷ ${n(time)} hours = ${n(value)} km/h`] }
     }
     if (mode === 1) {
+      if (speed <= 0) return { headline: 'Invalid result', details: ['Enter a speed above zero to solve for distance.'], steps: [] }
+      if (time <= 0) return { headline: 'Invalid result', details: ['Enter a time above zero to solve for distance.'], steps: [] }
       const value = speed * time
       return { headline: `${n(value)} km`, details: [`Distance travelled: ${n(value)} km (${n(value / 1.609344)} miles)`], steps: [`Distance = ${n(speed)} km/h × ${n(time)} hours = ${n(value)} km`] }
     }
+    if (mode !== 2) return { headline: 'Invalid result', details: ['Choose whether to solve for speed, distance or time.'], steps: [] }
+    if (distance <= 0) return { headline: 'Invalid result', details: ['Enter a distance above zero to solve for time.'], steps: [] }
     if (speed <= 0) return { headline: 'Invalid result', details: ['Enter a speed above zero to solve for time.'], steps: [] }
     const value = distance / speed
     return { headline: `${n(value)} hours`, details: [`Time needed: ${n(value)} hours (${n(value * 60, 0)} minutes)`], steps: [`Time = ${n(distance)} km ÷ ${n(speed)} km/h = ${n(value)} hours`] }
   },
   explanation: "The speed distance time calculator solves the three linked quantities of any journey: know any two and it finds the third. Choose what to solve for, then enter the other two — distance in kilometres, time in hours and speed in kilometres per hour. Speed is distance divided by time, distance is speed multiplied by time, and time is distance divided by speed. The speed converter elsewhere on this site only switches units; this tool does the journey maths itself.\n\nThe result assumes a constant average speed, which is how journey planning works in practice: stops, traffic and speed changes are folded into the average. Results are also shown in miles per hour or miles, and time in minutes, for convenience. For a trip with a long stop, add the stop to the travelling time rather than lowering the speed.",
   example: { inputs: "Solve for speed: distance 100 km, time 2 hours.", calculation: "Speed = 100 ÷ 2 = 50 km/h.", result: "50 km/h." },
-  faq: [["How do I enter a time like 1 hour 30 minutes?", "Convert it to decimal hours first: 30 minutes is half an hour, so 1 hour 30 minutes is 1.5 hours. In general, divide the minutes by 60 and add them to the hours — 45 minutes becomes 0.75, so 2 hours 45 minutes is 2.75 hours."], ["Why does the calculator only ask for two of the three values?", "Because the third is what you are solving for. Pick 'Solve for' first, then fill in the other two quantities; the field for the answer can be left at zero. Entering all three would over-specify the journey and they might not agree with each other."], ["Does average speed include stops on a journey?", "It depends what you enter. If the time includes stops, the result is your overall average including them, which is the right figure for planning arrival times. If you want moving speed only, enter just the time spent actually travelling."], ["How do I use this for a journey in miles?", "The maths is identical in any consistent units: enter distance in miles and the speed comes out in miles per hour, or enter speed in mph to get distance in miles. The calculator labels its fields in kilometres, and also shows the mile equivalents in the details."]],
+  faq: [["How do I enter a time like 1 hour 30 minutes?", "Convert it to decimal hours first: 30 minutes is half an hour, so 1 hour 30 minutes is 1.5 hours. In general, divide the minutes by 60 and add them to the hours — 45 minutes becomes 0.75, so 2 hours 45 minutes is 2.75 hours."], ["Why does the calculator only ask for two of the three values?", "Because the third is what you are solving for. Pick 'Solve for' first, then fill in the other two quantities; the field for the answer can be left blank and is ignored. Both values you enter must be above zero. Entering all three would over-specify the journey and they might not agree with each other."], ["Does average speed include stops on a journey?", "It depends what you enter. If the time includes stops, the result is your overall average including them, which is the right figure for planning arrival times. If you want moving speed only, enter just the time spent actually travelling."], ["How do I use this for a journey in miles?", "The maths is identical in any consistent units: enter distance in miles and the speed comes out in miles per hour, or enter speed in mph to get distance in miles. The calculator labels its fields in kilometres, and also shows the mile equivalents in the details."]],
   related: ['speed', 'running-pace', 'race-time'],
 },
 ]

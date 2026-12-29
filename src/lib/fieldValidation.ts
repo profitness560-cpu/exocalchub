@@ -18,9 +18,15 @@ import type { Calculator } from '../data/calculators'
 // (type 'text', e.g. the Average number list) also pass their raw text
 // through, after their own validate hook has approved it.
 // A field with requiredWhen is required only while its controlling field
-// holds the given value; left empty at other times it validates as 0 and
-// the calculation ignores it (Body Fat hip for men, Ratio's known value
-// in simplify mode).
+// holds one of the given value(s) — a single value or a list (Speed
+// Distance Time's distance is required in Speed and Time modes, but not
+// when solving for Distance). While the condition does not hold, the
+// field is ignored entirely: it validates as 0 whatever was typed, so an
+// irrelevant or solved-for field can never block the calculation or leak
+// into the result (Body Fat hip for men, Ratio's known value in simplify
+// mode). A numeric field's validate hook, when present, runs after the
+// finite/min/max checks and can reject values those cannot express, such
+// as zero where a value above zero is required.
 export function validateFieldValues(
   calculator: Calculator,
   values: Record<string, string>,
@@ -29,11 +35,17 @@ export function validateFieldValues(
   const numeric: Record<string, number> = {}
   for (const field of calculator.fields) {
     const raw = values[field.id]?.trim() ?? ''
-    if (!raw) {
-      if (field.requiredWhen && Number(values[field.requiredWhen.field]) !== field.requiredWhen.value) {
+    if (field.requiredWhen) {
+      const controlling = Number(values[field.requiredWhen.field])
+      const requiredValues = Array.isArray(field.requiredWhen.value)
+        ? field.requiredWhen.value
+        : [field.requiredWhen.value]
+      if (!requiredValues.includes(controlling)) {
         numeric[field.id] = 0
         continue
       }
+    }
+    if (!raw) {
       nextErrors[field.id] = `Enter ${field.label.toLowerCase()}.`
       continue
     }
@@ -60,6 +72,8 @@ export function validateFieldValues(
       nextErrors[field.id] = `Must be at least ${field.min}.`
     else if (field.max !== undefined && value > field.max)
       nextErrors[field.id] = `Must be no more than ${field.max}.`
+    else if (field.validate && field.validate(raw))
+      nextErrors[field.id] = field.validate(raw) as string
     else numeric[field.id] = value
   }
   return { numeric, errors: nextErrors }
