@@ -1590,20 +1590,20 @@ const batch4: Calculator[] = [
     // each mode needs its two inputs above zero, so a missing input can
     // never surface as an incorrect zero result.
     if (mode === 0) {
-      if (distance <= 0) return { headline: 'Invalid result', details: ['Enter a distance above zero to solve for speed.'], steps: [] }
-      if (time <= 0) return { headline: 'Invalid result', details: ['Enter a time above zero to solve for speed.'], steps: [] }
+      if (!(distance > 0)) return { headline: 'Invalid result', details: ['Enter a distance above zero to solve for speed.'], steps: [] }
+      if (!(time > 0)) return { headline: 'Invalid result', details: ['Enter a time above zero to solve for speed.'], steps: [] }
       const value = distance / time
       return { headline: `${n(value)} km/h`, details: [`Average speed: ${n(value)} km/h (${n(value / 1.609344)} mph)`], steps: [`Speed = ${n(distance)} km ÷ ${n(time)} hours = ${n(value)} km/h`] }
     }
     if (mode === 1) {
-      if (speed <= 0) return { headline: 'Invalid result', details: ['Enter a speed above zero to solve for distance.'], steps: [] }
-      if (time <= 0) return { headline: 'Invalid result', details: ['Enter a time above zero to solve for distance.'], steps: [] }
+      if (!(speed > 0)) return { headline: 'Invalid result', details: ['Enter a speed above zero to solve for distance.'], steps: [] }
+      if (!(time > 0)) return { headline: 'Invalid result', details: ['Enter a time above zero to solve for distance.'], steps: [] }
       const value = speed * time
       return { headline: `${n(value)} km`, details: [`Distance travelled: ${n(value)} km (${n(value / 1.609344)} miles)`], steps: [`Distance = ${n(speed)} km/h × ${n(time)} hours = ${n(value)} km`] }
     }
     if (mode !== 2) return { headline: 'Invalid result', details: ['Choose whether to solve for speed, distance or time.'], steps: [] }
-    if (distance <= 0) return { headline: 'Invalid result', details: ['Enter a distance above zero to solve for time.'], steps: [] }
-    if (speed <= 0) return { headline: 'Invalid result', details: ['Enter a speed above zero to solve for time.'], steps: [] }
+    if (!(distance > 0)) return { headline: 'Invalid result', details: ['Enter a distance above zero to solve for time.'], steps: [] }
+    if (!(speed > 0)) return { headline: 'Invalid result', details: ['Enter a speed above zero to solve for time.'], steps: [] }
     const value = distance / speed
     return { headline: `${n(value)} hours`, details: [`Time needed: ${n(value)} hours (${n(value * 60, 0)} minutes)`], steps: [`Time = ${n(distance)} km ÷ ${n(speed)} km/h = ${n(value)} hours`] }
   },
