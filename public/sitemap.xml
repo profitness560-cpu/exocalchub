@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://exocalchub.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://exocalchub.com/calculators/advertising-roi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/age</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/algebra</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/amortization</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -19,6 +20,8 @@
   <url><loc>https://exocalchub.com/calculators/body-frame</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/body-surface-area</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/brick</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/business-startup-cost</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/business-valuation</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/calorie</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/calorie-deficit</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/calorie-surplus</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -30,10 +33,15 @@
   <url><loc>https://exocalchub.com/calculators/class-rank</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/compound-interest</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/concrete</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/contribution-margin</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/conversion-rate</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/course-grade</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/credit-card-payoff</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/credit-hours</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/cumulative-gpa</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/customer-acquisition-cost</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/customer-churn</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/customer-lifetime-value</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/data-storage</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/debt-payoff</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/diabetes-risk</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -42,10 +50,14 @@
   <url><loc>https://exocalchub.com/calculators/driveway</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/drywall</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/earthwork</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/ecommerce-profit</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/economic-order-quantity</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/education-savings</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/electrical-load</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/electrical-wire-size</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/emergency-fund</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/employee-cost</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/employee-turnover</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/equation-solver</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/exam-countdown</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/exam-score</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -63,32 +75,42 @@
   <url><loc>https://exocalchub.com/calculators/grade-point-converter</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/graduation-progress</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/gravel</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/gross-margin</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/heart-rate-zones</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/ideal-weight</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/inflation-impact</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/inventory-turnover</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/investment-growth</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/investment-return</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/invoice</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/lean-body-mass</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/learning-progress</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/length</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/loan</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/lumber</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/macro-split</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/marketplace-fee</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/met-minutes</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/monthly-budget</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/mortar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/mortgage</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/muscle-gain-rate</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/net-margin</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/net-worth</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/one-rep-max</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/operating-expense</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/operating-margin</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/overtime-pay</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/paint</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/paving</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/payroll</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/percentage</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/percentage-grade</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/personal-loan</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/pipe-volume</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/plaster</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/probability</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/product-pricing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/profit-margin</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/protein-intake</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/quadratic-equation</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -98,13 +120,20 @@
   <url><loc>https://exocalchub.com/calculators/reading-time</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/rebar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/recovery-heart-rate</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/recurring-revenue</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/rent-vs-buy</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/retail-pricing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/retirement</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/revenue</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/roof-area</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/roof-pitch</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/roofing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/running-pace</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/safety-stock</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/salary-to-hourly</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/sales-commission</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/sales-revenue-growth</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/sales-target</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/sample-size</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/sand</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/savings</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -120,6 +149,7 @@
   <url><loc>https://exocalchub.com/calculators/steel-weight</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/steps-distance</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/steps-to-calories</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/stock-reorder</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/student-loan-repayment</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/study-schedule</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/study-time</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -145,6 +175,7 @@
   <url><loc>https://exocalchub.com/calculators/weight-loss-timeline</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/weighted-grade</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/weightlifting-plate</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/wholesale-pricing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/word-count</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/workout-volume</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>

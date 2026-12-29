@@ -148,10 +148,10 @@ describe('Phase 3 corrective actions', () => {
   })
   it('F-02: only categories with calculators are shown; definitions are preserved', async () => {
     const { categories, visibleCategories } = await import('../src/data/categories')
-    // All seven definitions exist in the project architecture (Construction added in Batch 5).
-    expect(categories.map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'conversion'])
-    // All seven categories now have calculators (Everyday gained Speed Distance Time in Batch 4; Construction arrived in Batch 5).
-    expect(visibleCategories(calculators).map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'conversion'])
-    expect(visibleCategories(calculators).length).toBe(7)
+    // All eight definitions exist in the project architecture (Construction in Batch 5, Business in Batch 6).
+    expect(categories.map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'business', 'conversion'])
+    // All eight categories now have calculators (Everyday in Batch 4; Construction in Batch 5; Business in Batch 6).
+    expect(visibleCategories(calculators).map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'business', 'conversion'])
+    expect(visibleCategories(calculators).length).toBe(8)
   })
 })
