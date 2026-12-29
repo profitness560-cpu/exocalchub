@@ -221,3 +221,92 @@ describe('batch 6 business: validation', () => {
     expect(headline('advertising-roi', { spend: 0, revenue: 5000, margin: 40 })).toBe('Invalid result')
   })
 })
+
+describe('batch 6 business: independent-review corrections', () => {
+  it('safety stock: valid combinations, including maximum equal to average', () => {
+    // 30 x 10 - 20 x 7 = 160 (existing example, preserved)
+    expect(headline('safety-stock', { maxDaily: 30, avgDaily: 20, maxLead: 10, avgLead: 7 })).toBe('160 units safety stock')
+    // Maximum equal to average on both pairs is allowed: 20 x 7 - 20 x 7 = 0
+    expect(headline('safety-stock', { maxDaily: 20, avgDaily: 20, maxLead: 7, avgLead: 7 })).toBe('0 units safety stock')
+    const ok = validateFieldValues(get('safety-stock'), { maxDaily: '20', avgDaily: '20', maxLead: '7', avgLead: '7' })
+    expect(ok.errors).toEqual({})
+  })
+
+  it('safety stock: maximum daily usage below average is rejected, naming the input', () => {
+    // Product would still be positive (10 x 10 - 20 x 1 = 80): previously calculated, now blocked
+    const r = get('safety-stock').calculate({ maxDaily: 10, avgDaily: 20, maxLead: 10, avgLead: 1 })
+    expect(r.headline).toBe('Invalid result')
+    expect(r.details.join(' ')).toMatch(/Maximum daily usage must be at least average daily usage/)
+    const v = validateFieldValues(get('safety-stock'), { maxDaily: '10', avgDaily: '20', maxLead: '10', avgLead: '1' })
+    expect(v.errors.maxDaily).toMatch(/Maximum daily usage must be at least average daily usage/)
+    expect(v.errors.maxLead).toBeUndefined()
+  })
+
+  it('safety stock: maximum lead time below average is rejected, naming the input', () => {
+    // Product would still be positive (30 x 5 - 20 x 7 = 10): previously calculated, now blocked
+    const r = get('safety-stock').calculate({ maxDaily: 30, avgDaily: 20, maxLead: 5, avgLead: 7 })
+    expect(r.headline).toBe('Invalid result')
+    expect(r.details.join(' ')).toMatch(/Maximum lead time must be at least average lead time/)
+    const v = validateFieldValues(get('safety-stock'), { maxDaily: '30', avgDaily: '20', maxLead: '5', avgLead: '7' })
+    expect(v.errors.maxLead).toMatch(/Maximum lead time must be at least average lead time/)
+    expect(v.errors.maxDaily).toBeUndefined()
+  })
+
+  it('safety stock: negative, missing, empty and non-numeric inputs are blocked', () => {
+    const calc = get('safety-stock')
+    const valid = { maxDaily: '30', avgDaily: '20', maxLead: '10', avgLead: '7' }
+    for (const id of ['maxDaily', 'avgDaily', 'maxLead', 'avgLead'] as const) {
+      expect(validateFieldValues(calc, { ...valid, [id]: '-1' }).errors[id]).toBeTruthy()
+      expect(validateFieldValues(calc, { ...valid, [id]: '' }).errors[id]).toBeTruthy()
+      expect(validateFieldValues(calc, { ...valid, [id]: 'abc' }).errors[id]).toBeTruthy()
+    }
+    expect(headline('safety-stock', { maxDaily: -30, avgDaily: 20, maxLead: 10, avgLead: 7 })).toBe('Invalid result')
+    expect(headline('safety-stock', { maxDaily: NaN, avgDaily: 20, maxLead: 10, avgLead: 7 })).toBe('Invalid result')
+  })
+
+  it('EOQ: zero ordering cost is rejected instead of EOQ zero', () => {
+    const r = get('economic-order-quantity').calculate({ demand: 10000, orderCost: 0, holding: 2 })
+    expect(r.headline).toBe('Invalid result')
+    expect(r.details.join(' ')).toMatch(/Cost per order must be above zero/)
+    const v = validateFieldValues(get('economic-order-quantity'), { demand: '10000', orderCost: '0', holding: '2' })
+    expect(v.errors.orderCost).toMatch(/above zero/)
+  })
+
+  it('EOQ: negative, missing, empty and non-numeric inputs are blocked for every field', () => {
+    const calc = get('economic-order-quantity')
+    const valid = { demand: '10000', orderCost: '50', holding: '2' }
+    for (const id of ['demand', 'orderCost', 'holding'] as const) {
+      expect(validateFieldValues(calc, { ...valid, [id]: '-1' }).errors[id]).toBeTruthy()
+      expect(validateFieldValues(calc, { ...valid, [id]: '' }).errors[id]).toBeTruthy()
+      expect(validateFieldValues(calc, { ...valid, [id]: 'abc' }).errors[id]).toBeTruthy()
+      expect(validateFieldValues(calc, { ...valid, [id]: '0' }).errors[id]).toBeTruthy()
+    }
+    expect(headline('economic-order-quantity', { demand: 0, orderCost: 50, holding: 2 })).toBe('Invalid result')
+    expect(headline('economic-order-quantity', { demand: 10000, orderCost: -50, holding: 2 })).toBe('Invalid result')
+    expect(headline('economic-order-quantity', { demand: 10000, orderCost: 50, holding: 0 })).toBe('Invalid result')
+    expect(headline('economic-order-quantity', { demand: NaN, orderCost: 50, holding: 2 })).toBe('Invalid result')
+  })
+
+  it('EOQ: correct calculation preserved, orders per year valid', () => {
+    const r = get('economic-order-quantity').calculate({ demand: 10000, orderCost: 50, holding: 2 })
+    expect(r.headline).toBe('707 units per order')
+    // 10,000 / 707.1 = 14.14 orders per year
+    expect(r.details.join(' ')).toContain('14.14')
+  })
+
+  it('inventory turnover: zero COGS reports no turnover, never zero days', () => {
+    const r = get('inventory-turnover').calculate({ cogs: 0, inventory: 100000 })
+    expect(r.headline).toBe('No inventory turnover during this period.')
+    expect(r.details.join(' ')).not.toMatch(/0 days/)
+    expect(r.details.join(' ')).toMatch(/does not mean stock was held for zero days/)
+    expect(r.steps?.join(' ')).not.toMatch(/= 0 days/)
+  })
+
+  it('inventory turnover: normal calculation preserved when COGS is above zero', () => {
+    const r = get('inventory-turnover').calculate({ cogs: 500000, inventory: 100000 })
+    expect(r.headline).toBe('5 times per year')
+    expect(r.details.join(' ')).toContain('73 days')
+    expect(headline('inventory-turnover', { cogs: -1, inventory: 100000 })).toBe('Invalid result')
+    expect(headline('inventory-turnover', { cogs: 500000, inventory: 0 })).toBe('Invalid result')
+  })
+})

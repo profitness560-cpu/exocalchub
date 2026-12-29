@@ -26,7 +26,9 @@ import type { Calculator } from '../data/calculators'
 // into the result (Body Fat hip for men, Ratio's known value in simplify
 // mode). A numeric field's validate hook, when present, runs after the
 // finite/min/max checks and can reject values those cannot express, such
-// as zero where a value above zero is required.
+// as zero where a value above zero is required. It also receives every
+// field's raw value, so cross-field rules (Safety Stock maximum >=
+// average) are enforced here as field errors, before any calculation.
 export function validateFieldValues(
   calculator: Calculator,
   values: Record<string, string>,
@@ -51,7 +53,7 @@ export function validateFieldValues(
     }
     if (field.id === 'expression' || field.type === 'text') {
       if (field.validate) {
-        const message = field.validate(raw)
+        const message = field.validate(raw, values)
         if (message) {
           nextErrors[field.id] = message
           continue
@@ -72,8 +74,8 @@ export function validateFieldValues(
       nextErrors[field.id] = `Must be at least ${field.min}.`
     else if (field.max !== undefined && value > field.max)
       nextErrors[field.id] = `Must be no more than ${field.max}.`
-    else if (field.validate && field.validate(raw))
-      nextErrors[field.id] = field.validate(raw) as string
+    else if (field.validate && field.validate(raw, values))
+      nextErrors[field.id] = field.validate(raw, values) as string
     else numeric[field.id] = value
   }
   return { numeric, errors: nextErrors }
