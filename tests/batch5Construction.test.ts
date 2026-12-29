@@ -46,6 +46,36 @@ describe('batch 5 construction: registration and URLs', () => {
     }
   })
 
+  it('cement/sand/gravel distinguish nominal ratios from engineered mix designs', () => {
+    for (const id of ['cement', 'sand', 'gravel']) {
+      const calc = get(id)
+      const mixField = calc.fields.find((f) => f.id === 'mix')!
+      expect(mixField.label).toMatch(/nominal mix ratio/i)
+      for (const option of mixField.options!) expect(option.label).toMatch(/nominal/i)
+      const text = [calc.description, calc.formula, calc.explanation,
+        ...calc.faq.flat(), ...calc.calculate({ volume: 1, mix: 20 }).details].join(' ')
+      expect(text).toMatch(/nominal mix ratio/i)
+      expect(text).toMatch(/not (an )?engineered (concrete )?mix design/i)
+      expect(text).toMatch(/does not guarantee/i)
+      expect(text).toMatch(/material quality/i)
+      expect(text).toMatch(/water–cement ratio/i)
+      expect(text).toMatch(/batching/i)
+      expect(text).toMatch(/compaction/i)
+      expect(text).toMatch(/curing/i)
+      expect(text).toMatch(/testing/i)
+      expect(text).toMatch(/structural concrete requires/i)
+      expect(text).toMatch(/professional mix design/i)
+      expect(text).toMatch(/applicable standards/i)
+      // No wording implying the ratio itself delivers a strength.
+      expect(text).not.toMatch(/mix gets weaker/i)
+    }
+    // Concrete calculator is volume-only and says so.
+    const concrete = get('concrete')
+    expect(concrete.explanation).toMatch(/volume only/i)
+    expect(concrete.explanation).toMatch(/does not .*specify a strength/i)
+    expect(concrete.explanation).toMatch(/professional mix design/i)
+  })
+
   it('select fields validate by membership (mix, shape, voltage)', () => {
     const cement = get('cement')
     expect(validateFieldValues(cement, { volume: '1', mix: '20' }).errors).toEqual({})
@@ -70,8 +100,57 @@ describe('batch 5 construction: calculations (hand-verified)', () => {
   it('gravel: 1 m³ M20 needs 0.84 m³', () => {
     expect(headline('gravel', { volume: 1, mix: 20 })).toBe('0.84 m³ of gravel')
   })
-  it('mortar: 10 m² at 12 mm + 10% = 0.132 m³', () => {
-    expect(headline('mortar', { area: 10, thickness: 12, waste: 10 })).toBe('0.132 m³ of mortar')
+  // Mortar hand checks (wall volume minus unit volume, via the repeating
+  // unit-plus-joint module):
+  // Blocks 40×20 cm, 10 mm joints: module 0.41×0.21 = 0.0861 m², unit face
+  // 0.08 m², mortar fraction 1 − 0.08/0.0861 = 7.0848%. Wall 10 m² × 0.15 m
+  // thick: wet mortar 10×0.15×0.070848 = 0.10627 m³; +10% waste = 0.11690
+  // → 0.117 m³. Dry = 0.11690×1.33 = 0.15548 m³; 1:4 cement = 0.15548/5×
+  // 1,440 = 44.8 → 45 kg (1 bag); sand = 0.15548×4/5 = 0.12438 → 0.124 m³.
+  it('mortar: 10 m² of 40×20 cm blockwork, 15 cm wall, 10 mm joints, 1:4, +10% = 0.117 m³', () => {
+    const r = get('mortar').calculate({ area: 10, unitLength: 40, unitHeight: 20, wallThickness: 15, thickness: 10, mix: 4, waste: 10 })
+    expect(r.headline).toBe('0.117 m³ of mortar')
+    expect(r.details.join(' ')).toContain('45 kg')
+    expect(r.details.join(' ')).toContain('1 × 50 kg bags')
+    expect(r.details.join(' ')).toContain('0.124 m³')
+  })
+  // Bricks 21.5×6.5 cm, 10 mm joints: module 0.225×0.075 = 0.016875 m², unit
+  // face 0.013975 m², mortar fraction 17.185%. Wall 10 m² × 0.1025 m: wet
+  // 10×0.1025×0.17185 = 0.17615 m³; +10% = 0.19376 → 0.194 m³. Dry
+  // 0.25770 m³; 1:4 cement 0.25770/5×1,440 = 74.2 → 74 kg (2 bags);
+  // sand 0.25770×4/5 = 0.20616 → 0.206 m³. Smaller units = more joints =
+  // a much larger mortar fraction than blockwork, as expected.
+  it('mortar: 10 m² of 21.5×6.5 cm brickwork, 10.25 cm wall, 10 mm joints, 1:4, +10% = 0.194 m³', () => {
+    const r = get('mortar').calculate({ area: 10, unitLength: 21.5, unitHeight: 6.5, wallThickness: 10.25, thickness: 10, mix: 4, waste: 10 })
+    expect(r.headline).toBe('0.194 m³ of mortar')
+    expect(r.details.join(' ')).toContain('74 kg')
+    expect(r.details.join(' ')).toContain('2 × 50 kg bags')
+    expect(r.details.join(' ')).toContain('0.206 m³')
+  })
+  // Mix ratio and waste: same blockwork, 1:3, no waste. Wet 0.10627 → 0.106
+  // m³. Dry 0.14134 m³; cement 0.14134/4×1,440 = 50.9 → 51 kg (2 bags);
+  // sand 0.14134×3/4 = 0.10601 → 0.106 m³.
+  it('mortar: richer 1:3 mix with no waste splits cement and sand by ratio', () => {
+    const r = get('mortar').calculate({ area: 10, unitLength: 40, unitHeight: 20, wallThickness: 15, thickness: 10, mix: 3, waste: 0 })
+    expect(r.headline).toBe('0.106 m³ of mortar')
+    expect(r.details.join(' ')).toContain('51 kg')
+    expect(r.details.join(' ')).toContain('2 × 50 kg bags')
+    expect(r.details.join(' ')).toContain('0.106 m³ (170 kg')
+  })
+  it('mortar: invalid inputs are refused, not calculated as zero', () => {
+    const base = { area: 10, unitLength: 40, unitHeight: 20, wallThickness: 15, thickness: 10, mix: 4, waste: 10 }
+    for (const values of [
+      { ...base, area: 0 }, { ...base, unitLength: 0 }, { ...base, unitHeight: -20 },
+      { ...base, wallThickness: 0 }, { ...base, thickness: 0 }, { ...base, waste: -5 },
+      { ...base, mix: 7 }, { ...base, area: Number.NaN },
+    ]) expect(get('mortar').calculate(values).headline).toBe('Invalid result')
+    // Form validation: every new field is required and bounded; mix is a select.
+    const mortar = get('mortar')
+    const ok = { area: '10', unitLength: '40', unitHeight: '20', wallThickness: '15', thickness: '10', mix: '4', waste: '10' }
+    expect(validateFieldValues(mortar, ok).errors).toEqual({})
+    expect(validateFieldValues(mortar, { ...ok, unitLength: '' }).errors.unitLength).toBeTruthy()
+    expect(validateFieldValues(mortar, { ...ok, wallThickness: '' }).errors.wallThickness).toBeTruthy()
+    expect(validateFieldValues(mortar, { ...ok, mix: '7' }).errors.mix).toBeTruthy()
   })
   it('brick: 5×2.5 m wall, 21.5×6.5 cm bricks, 10 mm joint, 10% waste = 815', () => {
     expect(headline('brick', { length: 5, height: 2.5, brickLength: 21.5, brickHeight: 6.5, joint: 10, waste: 10 })).toBe('815 bricks')
