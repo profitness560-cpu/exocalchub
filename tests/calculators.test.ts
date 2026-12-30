@@ -148,10 +148,10 @@ describe('Phase 3 corrective actions', () => {
   })
   it('F-02: only categories with calculators are shown; definitions are preserved', async () => {
     const { categories, visibleCategories } = await import('../src/data/categories')
-    // All nine definitions exist in the project architecture (Construction in Batch 5, Business in Batch 6, Parenting in Batch 7).
-    expect(categories.map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'business', 'parenting', 'conversion'])
-    // All nine categories now have calculators (Everyday in Batch 4; Construction in Batch 5; Business in Batch 6; Parenting in Batch 7).
-    expect(visibleCategories(calculators).map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'business', 'parenting', 'conversion'])
-    expect(visibleCategories(calculators).length).toBe(9)
+    // All ten definitions exist in the project architecture (Construction in Batch 5, Business in Batch 6, Parenting in Batch 7, Travel in Batch 8).
+    expect(categories.map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'business', 'parenting', 'travel', 'conversion'])
+    // All ten categories now have calculators (Everyday in Batch 4; Construction in Batch 5; Business in Batch 6; Parenting in Batch 7, Travel in Batch 8).
+    expect(visibleCategories(calculators).map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'business', 'parenting', 'travel', 'conversion'])
+    expect(visibleCategories(calculators).length).toBe(10)
   })
 })
