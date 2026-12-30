@@ -41,8 +41,8 @@ describe('finance batch 1: registration and URLs', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
   })
 
-  it('counts 257 calculators in total (232 before batch 9 + 25 new)', () => {
-    expect(calculators).toHaveLength(257)
+  it('counts 278 calculators in total (257 before batch 10 + 21 new)', () => {
+    expect(calculators).toHaveLength(278)
     expect(calculators.filter((c) => c.category === 'finance')).toHaveLength(22)
     expect(calculators.filter((c) => c.category === 'health')).toHaveLength(39)
   })

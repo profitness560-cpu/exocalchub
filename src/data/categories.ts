@@ -69,6 +69,12 @@ export const categories: Category[] = [
     icon: '🚗',
   },
   {
+    id: 'retirement',
+    name: 'Retirement',
+    description: 'FIRE, pension, annuity, withdrawal and retirement income tools.',
+    icon: '🏖️',
+  },
+  {
     id: 'conversion',
     name: 'Conversion',
     description: 'Unit and measurement converters.',
