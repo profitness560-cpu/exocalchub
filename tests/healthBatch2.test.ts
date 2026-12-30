@@ -56,8 +56,8 @@ describe('health batch 2: registration and URLs', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
   })
 
-  it('counts 232 calculators in total (206 before batch 8 + 26 new) with 39 in Health', () => {
-    expect(calculators).toHaveLength(232)
+  it('counts 257 calculators in total (232 before batch 9 + 25 new) with 39 in Health', () => {
+    expect(calculators).toHaveLength(257)
     expect(calculators.filter((c) => c.category === 'health')).toHaveLength(39)
   })
 

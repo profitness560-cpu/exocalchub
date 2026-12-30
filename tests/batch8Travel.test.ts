@@ -8,7 +8,7 @@ const get = (id: string) => calculatorMap.get(id)!
 const headline = (id: string, values: Record<string, number>) => get(id).calculate(values).headline
 
 describe('batch 8 travel: registration, duplicates and URLs', () => {
-  it('registers all 26 roadmap travel calculators (items 198-223) with unique ids, names and paths across 232', () => {
+  it('registers all 26 roadmap travel calculators (items 198-223) with unique ids, names and paths across 257', () => {
     expect(NEW_IDS).toHaveLength(26)
     for (const id of NEW_IDS) {
       expect(calculatorMap.has(id)).toBe(true)
@@ -19,8 +19,8 @@ describe('batch 8 travel: registration, duplicates and URLs', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
     expect(new Set(calculators.map((c) => c.name)).size).toBe(calculators.length)
   })
-  it('counts 232 calculators (206 before + 26 new), 26 in Travel, 35 in Education', () => {
-    expect(calculators).toHaveLength(232)
+  it('counts 257 calculators (232 before batch 9 + 25 new), 26 in Travel, 35 in Education', () => {
+    expect(calculators).toHaveLength(257)
     expect(calculators.filter((c) => c.category === 'travel')).toHaveLength(26)
     expect(calculators.filter((c) => c.category === 'education')).toHaveLength(35)
     expect(categories.some((c) => c.id === 'travel')).toBe(true)
