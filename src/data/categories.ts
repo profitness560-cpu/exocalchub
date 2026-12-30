@@ -57,6 +57,12 @@ export const categories: Category[] = [
     icon: '👶',
   },
   {
+    id: 'travel',
+    name: 'Travel',
+    description: 'Trip costs, flights, fuel, time zones and holiday planning tools.',
+    icon: '✈️',
+  },
+  {
     id: 'conversion',
     name: 'Conversion',
     description: 'Unit and measurement converters.',

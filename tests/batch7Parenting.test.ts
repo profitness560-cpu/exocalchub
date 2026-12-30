@@ -19,8 +19,8 @@ describe('batch 7 parenting: registration, duplicates and URLs', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
     expect(new Set(calculators.map((c) => c.name)).size).toBe(calculators.length)
   })
-  it('counts 206 calculators (177 before + 29 new), 29 in Parenting', () => {
-    expect(calculators).toHaveLength(206)
+  it('counts 232 calculators (206 before + 26 new), 29 in Parenting', () => {
+    expect(calculators).toHaveLength(232)
     expect(calculators.filter((c) => c.category === 'parenting')).toHaveLength(29)
     expect(categories.some((c) => c.id === 'parenting')).toBe(true)
     expect(visibleCategories(calculators).some((c) => c.id === 'parenting')).toBe(true)
