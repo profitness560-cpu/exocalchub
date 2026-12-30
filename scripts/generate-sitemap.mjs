@@ -7,7 +7,7 @@
  *
  * The sitemap lists only valid, canonical, indexable URLs:
  *  - the home page
- *  - all 379 calculator pages
+ *  - all 390 calculator pages
  *  - the 5 information pages
  * It deliberately excludes the 404 page and any URL with a query string.
  *
@@ -31,7 +31,7 @@ const calculatorsSource = readFileSync(
 // Most calculators declare their path literally; the 8 converters, the
 // 35 Batch 5 construction, 31 Batch 6 business, 29 Batch 7 parenting, 26 Batch 8 travel, 25 Batch 9 automotive 21 Batch 10 retirement and 43 Batch 11 artificial intelligence
 // calculators are built by helpers (conversion(), construction(),
-// business(), parenting(), travel(), automotive(), retirement() and ai(), fin12(), health13() and batch14()) which derive the path from the id.
+// business(), parenting(), travel(), automotive(), retirement() and ai(), fin12(), health13() and batch14() and batch15()) which derive the path from the id.
 const calculatorPaths = [
   ...new Set([
     ...[...calculatorsSource.matchAll(/path:\s*'(\/calculators\/[\w-]+)'/g)].map(
@@ -70,13 +70,16 @@ const calculatorPaths = [
     ...[...calculatorsSource.matchAll(/batch14\("([\w-]+)",/g)].map(
       (match) => `/calculators/${match[1]}`,
     ),
+    ...[...calculatorsSource.matchAll(/batch15\("([\w-]+)",/g)].map(
+      (match) => `/calculators/${match[1]}`,
+    ),
   ]),
 ].sort()
 
 // Fail loudly instead of shipping a short sitemap if a calculator is missed.
-if (calculatorPaths.length !== 379) {
+if (calculatorPaths.length !== 390) {
   console.error(
-    `Expected 379 calculator paths, found ${calculatorPaths.length}: ${calculatorPaths.join(', ')}`,
+    `Expected 390 calculator paths, found ${calculatorPaths.length}: ${calculatorPaths.join(', ')}`,
   )
   process.exit(1)
 }

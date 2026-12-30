@@ -8,7 +8,7 @@ const get = (id: string) => calculatorMap.get(id)!
 const headline = (id: string, values: Record<string, number>) => get(id).calculate(values).headline
 
 describe('batch 9 automotive: registration, duplicates and URLs', () => {
-  it('registers all 25 new roadmap automotive calculators (items 224-249 excluding Speed Distance Time, already live) with unique ids, names and paths across 379', () => {
+  it('registers all 25 new roadmap automotive calculators (items 224-249 excluding Speed Distance Time, already live) with unique ids, names and paths across 390', () => {
     expect(NEW_IDS).toHaveLength(25)
     for (const id of NEW_IDS) {
       expect(calculatorMap.has(id)).toBe(true)
@@ -20,8 +20,8 @@ describe('batch 9 automotive: registration, duplicates and URLs', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
     expect(new Set(calculators.map((c) => c.name)).size).toBe(calculators.length)
   })
-  it('counts 379 calculators (362 before batch 14 + 17 new), 25 in Automotive, 26 in Travel', () => {
-    expect(calculators).toHaveLength(379)
+  it('counts 390 calculators (362 before batches 14-15 + 28 new), 25 in Automotive, 26 in Travel', () => {
+    expect(calculators).toHaveLength(390)
     expect(calculators.filter((c) => c.category === 'automotive')).toHaveLength(25)
     expect(calculators.filter((c) => c.category === 'travel')).toHaveLength(26)
     expect(categories.some((c) => c.id === 'automotive')).toBe(true)

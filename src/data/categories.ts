@@ -81,6 +81,12 @@ export const categories: Category[] = [
     icon: '🤖',
   },
   {
+    id: 'science',
+    name: 'Science',
+    description: 'Density, force, pressure, energy, power, electricity and solar tools.',
+    icon: '🔬',
+  },
+  {
     id: 'conversion',
     name: 'Conversion',
     description: 'Unit and measurement converters.',

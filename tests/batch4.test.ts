@@ -21,10 +21,10 @@ describe('batch 4: registration and URLs', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
   })
 
-  it('counts 379 calculators (362 before batch 14 + 17 new): Health 54, Finance 48, Everyday 10, Construction 35, Business 31', () => {
-    expect(calculators).toHaveLength(379)
-    expect(calculators.filter((c) => c.category === 'health')).toHaveLength(54)
-    expect(calculators.filter((c) => c.category === 'finance')).toHaveLength(48)
+  it('counts 390 calculators (362 before batches 14-15 + 28 new): Health 56, Finance 50, Everyday 10, Construction 35, Business 31', () => {
+    expect(calculators).toHaveLength(390)
+    expect(calculators.filter((c) => c.category === 'health')).toHaveLength(56)
+    expect(calculators.filter((c) => c.category === 'finance')).toHaveLength(50)
     expect(calculators.filter((c) => c.category === 'everyday')).toHaveLength(10)
   })
 })

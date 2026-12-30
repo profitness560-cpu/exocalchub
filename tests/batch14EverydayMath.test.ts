@@ -12,8 +12,8 @@ const get = (id: string) => calculatorMap.get(id)!
 const headline = (id: string, values: Record<string, number>) => get(id).calculate(values).headline
 
 describe('batch14EverydayMath: registration and duplicates', () => {
-  it('registers 17 calculators, unique across 379', () => {
-    expect(calculators).toHaveLength(379)
+  it('registers 17 calculators, unique across 390', () => {
+    expect(calculators).toHaveLength(390)
     expect(calculators.filter((c) => c.category === 'everyday')).toHaveLength(10)
     expect(calculators.filter((c) => c.category === 'math')).toHaveLength(14)
     for (const id of NEW_IDS) {

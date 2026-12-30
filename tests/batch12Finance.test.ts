@@ -5,9 +5,9 @@ const NEW_IDS = ["loan-affordability", "loan-comparison", "interest-only-loan", 
 const get = (id: string) => calculatorMap.get(id)!
 const headline = (id: string, values: Record<string, number>) => get(id).calculate(values).headline
 describe('batch12Finance: registration and duplicates', () => {
-  it('registers 26 calculators, unique across 379', () => {
-    expect(calculators).toHaveLength(379)
-    expect(calculators.filter((c) => c.category === 'finance')).toHaveLength(48)
+  it('registers 26 calculators, unique across 390', () => {
+    expect(calculators).toHaveLength(390)
+    expect(calculators.filter((c) => c.category === 'finance')).toHaveLength(50)
     for (const id of NEW_IDS) { expect(calculatorMap.has(id)).toBe(true); expect(get(id).path).toBe(`/calculators/${id}`); expect(get(id).category).toBe('finance') }
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
     expect(new Set(calculators.map((c) => c.name)).size).toBe(calculators.length)

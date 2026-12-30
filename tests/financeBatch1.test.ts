@@ -41,10 +41,10 @@ describe('finance batch 1: registration and URLs', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
   })
 
-  it('counts 379 calculators in total (362 before batch 14 + 17 new)', () => {
-    expect(calculators).toHaveLength(379)
-    expect(calculators.filter((c) => c.category === 'finance')).toHaveLength(48)
-    expect(calculators.filter((c) => c.category === 'health')).toHaveLength(54)
+  it('counts 390 calculators in total (362 before batches 14-15 + 28 new)', () => {
+    expect(calculators).toHaveLength(390)
+    expect(calculators.filter((c) => c.category === 'finance')).toHaveLength(50)
+    expect(calculators.filter((c) => c.category === 'health')).toHaveLength(56)
   })
 })
 
