@@ -7,7 +7,7 @@
  *
  * The sitemap lists only valid, canonical, indexable URLs:
  *  - the home page
- *  - all 321 calculator pages
+ *  - all 347 calculator pages
  *  - the 5 information pages
  * It deliberately excludes the 404 page and any URL with a query string.
  *
@@ -61,13 +61,16 @@ const calculatorPaths = [
     ...[...calculatorsSource.matchAll(/ai\("([\w-]+)",/g)].map(
       (match) => `/calculators/${match[1]}`,
     ),
+    ...[...calculatorsSource.matchAll(/fin12\("([\w-]+)",/g)].map(
+      (match) => `/calculators/${match[1]}`,
+    ),
   ]),
 ].sort()
 
 // Fail loudly instead of shipping a short sitemap if a calculator is missed.
-if (calculatorPaths.length !== 321) {
+if (calculatorPaths.length !== 347) {
   console.error(
-    `Expected 321 calculator paths, found ${calculatorPaths.length}: ${calculatorPaths.join(', ')}`,
+    `Expected 347 calculator paths, found ${calculatorPaths.length}: ${calculatorPaths.join(', ')}`,
   )
   process.exit(1)
 }
