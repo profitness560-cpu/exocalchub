@@ -63,6 +63,12 @@ export const categories: Category[] = [
     icon: '✈️',
   },
   {
+    id: 'automotive',
+    name: 'Automotive',
+    description: 'Fuel, leasing, tyres, engine, braking and EV charging tools.',
+    icon: '🚗',
+  },
+  {
     id: 'conversion',
     name: 'Conversion',
     description: 'Unit and measurement converters.',
