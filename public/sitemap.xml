@@ -58,6 +58,7 @@
   <url><loc>https://exocalchub.com/calculators/board-foot</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/body-fat</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/body-frame</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/body-mass-index-percentile</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/body-surface-area</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/bond-yield</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/braking-distance</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -73,6 +74,7 @@
   <url><loc>https://exocalchub.com/calculators/capital-gains</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/car-insurance-estimator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/car-rental-cost</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/carbohydrate-intake</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/cash-flow</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/ceiling</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/cement</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -141,11 +143,14 @@
   <url><loc>https://exocalchub.com/calculators/family-meal-budget</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/fasting-window</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/fat-fire</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/fat-intake</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/fence</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/fertile-window</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/ffmi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/fiber-intake</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/final-grade</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/fire</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/fitness-progress</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/flight-cost</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/flight-time</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/flooring</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -165,6 +170,7 @@
   <url><loc>https://exocalchub.com/calculators/gravel</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/gross-margin</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/group-travel-cost</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/healthy-weight-range</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/heart-rate-zones</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/home-affordability</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/home-equity</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -193,6 +199,8 @@
   <url><loc>https://exocalchub.com/calculators/macro-split</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/marketplace-fee</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/markup</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/maximum-heart-rate</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/meal-calorie</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/met-minutes</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/mileage-reimbursement</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/monthly-budget</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -240,7 +248,9 @@
   <url><loc>https://exocalchub.com/calculators/reading-speed</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/reading-time</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/rebar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/recipe-nutrition</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/recovery-heart-rate</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/recovery-time</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/recurring-revenue</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/rent-vs-buy</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/retail-pricing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -283,7 +293,9 @@
   <url><loc>https://exocalchub.com/calculators/scientific</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/scientific-notation</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/semester-gpa</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/sleep</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/sleep-cycles</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/sodium-intake</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/speech-to-text-cost</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/speed</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/speed-distance-time</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -298,6 +310,7 @@
   <url><loc>https://exocalchub.com/calculators/student-loan-repayment</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/study-schedule</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/study-time</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/sugar-intake</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/target-heart-rate</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/tdee</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/temperature</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -309,6 +322,7 @@
   <url><loc>https://exocalchub.com/calculators/tire-size</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/torque</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/total-cost-of-car-ownership</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/training-load</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/travel-expense-split</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/travel-insurance-estimator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/travel-savings</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -347,6 +361,7 @@
   <url><loc>https://exocalchub.com/calculators/wheel-offset</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/wholesale-pricing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/word-count</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exocalchub.com/calculators/workout-duration</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/calculators/workout-volume</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exocalchub.com/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://exocalchub.com/privacy</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
