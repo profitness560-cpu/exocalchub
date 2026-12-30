@@ -1,0 +1,125 @@
+import { describe, expect, it } from 'vitest'
+import { calculators, calculatorMap } from '../src/data/calculators'
+import { categories, visibleCategories } from '../src/data/categories'
+import { validateFieldValues } from '../src/lib/fieldValidation'
+
+const NEW_IDS = ["ai-token", "ai-api-cost", "openai-api-pricing", "gemini-api-cost", "claude-api-cost", "context-window", "ai-model-comparison", "ai-inference-cost", "ai-training-cost-estimator", "ai-fine-tuning-cost", "embedding-cost", "vector-database-cost", "rag-cost", "ai-agent-cost", "ai-chatbot-cost", "ai-usage-budget", "ai-subscription-cost", "ai-image-generation-cost", "ai-video-generation-cost", "ai-audio-generation-cost", "ai-voice-generation-cost", "text-to-speech-cost", "speech-to-text-cost", "image-resolution", "image-aspect-ratio", "video-bitrate", "video-file-size", "video-rendering-time", "ai-prompt-length", "prompt-efficiency", "ai-productivity-roi", "ai-automation-savings", "ai-time-savings", "ai-content-cost", "ai-translation-cost", "ai-transcription-cost", "ai-ocr-cost", "ai-document-processing-cost", "ai-classification-cost", "ai-sentiment-analysis-cost", "ai-batch-processing-cost", "ai-gpu-cost", "gpu-memory"] as const
+const get = (id: string) => calculatorMap.get(id)!
+const headline = (id: string, values: Record<string, number>) => get(id).calculate(values).headline
+
+describe('batch 11 artificial intelligence: registration, duplicates and URLs', () => {
+  it('registers all 43 roadmap AI calculators with unique ids, names and paths across 321', () => {
+    expect(NEW_IDS).toHaveLength(43)
+    for (const id of NEW_IDS) {
+      expect(calculatorMap.has(id)).toBe(true)
+      expect(get(id).path).toBe(`/calculators/${id}`)
+      expect(get(id).category).toBe('artificial-intelligence')
+    }
+    expect(new Set(calculators.map((c) => c.path)).size).toBe(calculators.length)
+    expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
+    expect(new Set(calculators.map((c) => c.name)).size).toBe(calculators.length)
+  })
+  it('counts 321 calculators (278 before + 43 new), 43 in Artificial Intelligence, 21 in Retirement', () => {
+    expect(calculators).toHaveLength(321)
+    expect(calculators.filter((c) => c.category === 'artificial-intelligence')).toHaveLength(43)
+    expect(calculators.filter((c) => c.category === 'retirement')).toHaveLength(21)
+    expect(categories.some((c) => c.id === 'artificial-intelligence')).toBe(true)
+    expect(visibleCategories(calculators).some((c) => c.id === 'artificial-intelligence')).toBe(true)
+  })
+  it('near-duplicates are differentiated and prices are user-entered, no live pricing', () => {
+    expect(get('openai-api-pricing').calculate({ inputTokens: 2000000, inputPrice: 2.5, cachedPercent: 50, cachedDiscount: 50, outputTokens: 1000000, outputPrice: 10 }).details.join(' ')).toMatch(/does not use live pricing/)
+    expect(get('ai-inference-cost').calculate({ requestsPerDay: 10000, tokensPerRequest: 2000, price: 5, days: 30 }).details.join(' ')).toMatch(/AI API Cost Calculator/)
+    expect(get('speech-to-text-cost').calculate({ minutes: 10000, price: 0.01, surcharge: 20 }).details.join(' ')).toMatch(/AI Transcription Cost Calculator/)
+    expect(get('ai-voice-generation-cost').calculate({ licence: 100, characters: 500000, price: 0.2 }).details.join(' ')).toMatch(/Text-to-Speech Cost Calculator/)
+    expect(get('ai-gpu-cost').calculate({ gpus: 4, hoursPerDay: 12, days: 30, rate: 1.5 }).details.join(' ')).toMatch(/AI Training Cost Estimator/)
+    for (const id of NEW_IDS) expect(get(id).explanation).toMatch(/does not use live pricing|no live pricing|not.*guarantee/i)
+  })
+  it('ai-token conditional fields: irrelevant count is ignored in each mode', () => {
+    expect(headline('ai-token', { mode: 1, characters: 4000, words: 0 })).toBe('About 1,000 tokens')
+    expect(headline('ai-token', { mode: 2, characters: 0, words: 750 })).toBe('About 998 tokens')
+    expect(validateFieldValues(get('ai-token'), { mode: '1', characters: '4000', words: '' }).errors).toEqual({})
+    expect(validateFieldValues(get('ai-token'), { mode: '2', characters: '', words: '750' }).errors).toEqual({})
+    expect(Object.keys(validateFieldValues(get('ai-token'), { mode: '1', characters: '', words: '750' }).errors)).toContain('characters')
+  })
+})
+
+describe('batch 11 artificial intelligence: calculations (hand-verified)', () => {
+  it('ai-token', () => { expect(headline('ai-token', {"mode": 1, "characters": 4000, "words": 0})).toBe("About 1,000 tokens") })
+  it('ai-api-cost', () => { expect(headline('ai-api-cost', {"inputTokens": 1000000, "inputPrice": 3, "outputTokens": 500000, "outputPrice": 15, "requests": 1})).toBe("$10.50 estimated API cost") })
+  it('openai-api-pricing', () => { expect(headline('openai-api-pricing', {"inputTokens": 2000000, "inputPrice": 2.5, "cachedPercent": 50, "cachedDiscount": 50, "outputTokens": 1000000, "outputPrice": 10})).toBe("$13.75 estimated API cost") })
+  it('gemini-api-cost', () => { expect(headline('gemini-api-cost', {"tokensPerRequest": 2000, "requests": 10000, "price": 0.5, "freeTokens": 5000000})).toBe("$7.50 estimated API cost") })
+  it('claude-api-cost', () => { expect(headline('claude-api-cost', {"inputTokens": 10000000, "inputPrice": 3, "cacheHit": 80, "cacheDiscount": 90, "outputTokens": 0, "outputPrice": 15})).toBe("$8.40 estimated API cost") })
+  it('context-window', () => { expect(headline('context-window', {"limit": 128000, "system": 2000, "prompt": 50000, "reserved": 4000})).toBe("72,000 tokens remaining") })
+  it('ai-model-comparison', () => { expect(headline('ai-model-comparison', {"priceA": 5, "scoreA": 80, "priceB": 10, "scoreB": 90})).toBe("Model A gives better value per quality point") })
+  it('ai-inference-cost', () => { expect(headline('ai-inference-cost', {"requestsPerDay": 10000, "tokensPerRequest": 2000, "price": 5, "days": 30})).toBe("$3,000.00 estimated inference cost") })
+  it('ai-training-cost-estimator', () => { expect(headline('ai-training-cost-estimator', {"gpus": 8, "hours": 100, "rate": 2, "utilisation": 80})).toBe("$1,600.00 estimated training cost") })
+  it('ai-fine-tuning-cost', () => { expect(headline('ai-fine-tuning-cost', {"tokens": 10, "price": 25, "epochs": 3, "runs": 2})).toBe("$1,500.00 estimated fine-tuning cost") })
+  it('embedding-cost', () => { expect(headline('embedding-cost', {"documents": 100000, "tokensPerDoc": 500, "price": 0.1})).toBe("$5.00 estimated embedding cost") })
+  it('vector-database-cost', () => { expect(headline('vector-database-cost', {"vectors": 10, "pricePerMillion": 8, "storage": 100, "storagePrice": 0.1})).toBe("$90.00 estimated monthly vector database cost") })
+  it('rag-cost', () => { expect(headline('rag-cost', {"queries": 100000, "inputTokens": 3000, "inputPrice": 3, "outputTokens": 500, "outputPrice": 15, "retrieval": 0.002})).toBe("$1,850.00 estimated RAG cost") })
+  it('ai-agent-cost', () => { expect(headline('ai-agent-cost', {"tasks": 1000, "steps": 10, "tokensPerStep": 2000, "price": 5, "toolCost": 0.01})).toBe("$200.00 estimated agent cost") })
+  it('ai-chatbot-cost', () => { expect(headline('ai-chatbot-cost', {"conversations": 5000, "messages": 10, "tokensPerMessage": 800, "price": 5})).toBe("$200.00 estimated chatbot cost") })
+  it('ai-usage-budget', () => { expect(headline('ai-usage-budget', {"budget": 500, "costPerRequest": 0.02, "days": 30})).toBe("25,000 requests per month on this budget") })
+  it('ai-subscription-cost', () => { expect(headline('ai-subscription-cost', {"seats": 50, "price": 20, "months": 12, "discount": 10})).toBe("$10,800.00 estimated subscription cost") })
+  it('ai-image-generation-cost', () => { expect(headline('ai-image-generation-cost', {"images": 200, "price": 0.05, "retryPercent": 50})).toBe("$15.00 estimated image generation cost") })
+  it('ai-video-generation-cost', () => { expect(headline('ai-video-generation-cost', {"clips": 20, "seconds": 10, "price": 0.5, "resolution": 2})).toBe("$200.00 estimated video generation cost") })
+  it('ai-audio-generation-cost', () => { expect(headline('ai-audio-generation-cost', {"minutes": 60, "price": 0.3, "tracks": 5})).toBe("$90.00 estimated audio generation cost") })
+  it('ai-voice-generation-cost', () => { expect(headline('ai-voice-generation-cost', {"licence": 100, "characters": 500000, "price": 0.2})).toBe("$200.00 estimated voice generation cost") })
+  it('text-to-speech-cost', () => { expect(headline('text-to-speech-cost', {"characters": 2000000, "price": 15})).toBe("$30.00 estimated text-to-speech cost") })
+  it('speech-to-text-cost', () => { expect(headline('speech-to-text-cost', {"minutes": 10000, "price": 0.01, "surcharge": 20})).toBe("$120.00 estimated speech-to-text cost") })
+  it('image-resolution', () => { expect(headline('image-resolution', {"width": 1920, "height": 1080})).toBe("1,920 \u00d7 1,080 = 2.07 megapixels") })
+  it('image-aspect-ratio', () => { expect(headline('image-aspect-ratio', {"width": 1920, "height": 1080, "targetWidth": 1280})).toBe("1,280 \u00d7 720 keeps the 16:9 ratio") })
+  it('video-bitrate', () => { expect(headline('video-bitrate', {"sizeMB": 100, "seconds": 60})).toBe("13.33 Mbps average bitrate") })
+  it('video-file-size', () => { expect(headline('video-file-size', {"bitrate": 10, "minutes": 10})).toBe("750 MB estimated file size") })
+  it('video-rendering-time', () => { expect(headline('video-rendering-time', {"frames": 3600, "secondsPerFrame": 10, "machines": 4})).toBe("2.5 hours estimated rendering time") })
+  it('ai-prompt-length', () => { expect(headline('ai-prompt-length', {"words": 750, "contextLimit": 8000})).toBe("About 998 tokens (12.5% of context)") })
+  it('prompt-efficiency', () => { expect(headline('prompt-efficiency', {"original": 2000, "optimised": 1200, "requests": 100000, "price": 5})).toBe("$400.00 estimated saving") })
+  it('ai-productivity-roi', () => { expect(headline('ai-productivity-roi', {"hoursSaved": 40, "hourlyCost": 50, "aiCost": 200})).toBe("$1,800.00 net monthly benefit") })
+  it('ai-automation-savings', () => { expect(headline('ai-automation-savings', {"tasks": 1000, "manualMinutes": 30, "automatedMinutes": 5, "hourlyCost": 30, "aiCost": 500})).toBe("$12,000.00 net monthly saving") })
+  it('ai-time-savings', () => { expect(headline('ai-time-savings', {"minutes": 60, "timesPerWeek": 5, "percent": 50})).toBe("130 hours saved per year") })
+  it('ai-content-cost', () => { expect(headline('ai-content-cost', {"articles": 20, "words": 2000, "price": 10, "editing": 50})).toBe("$1,400.00 estimated content cost") })
+  it('ai-translation-cost', () => { expect(headline('ai-translation-cost', {"words": 100000, "price": 20, "languages": 3})).toBe("$6,000.00 estimated translation cost") })
+  it('ai-transcription-cost', () => { expect(headline('ai-transcription-cost', {"hours": 100, "price": 10, "surcharge": 25})).toBe("$1,250.00 estimated transcription cost") })
+  it('ai-ocr-cost', () => { expect(headline('ai-ocr-cost', {"pages": 10000, "price": 0.02})).toBe("$200.00 estimated OCR cost") })
+  it('ai-document-processing-cost', () => { expect(headline('ai-document-processing-cost', {"documents": 2000, "pagesPerDoc": 5, "price": 0.05})).toBe("$500.00 estimated document processing cost") })
+  it('ai-classification-cost', () => { expect(headline('ai-classification-cost', {"items": 50000, "price": 0.5})).toBe("$25.00 estimated classification cost") })
+  it('ai-sentiment-analysis-cost', () => { expect(headline('ai-sentiment-analysis-cost', {"texts": 100000, "tokensPerText": 200, "price": 2})).toBe("$40.00 estimated sentiment analysis cost") })
+  it('ai-batch-processing-cost', () => { expect(headline('ai-batch-processing-cost', {"requests": 100000, "tokensPerRequest": 2000, "price": 5, "discount": 50})).toBe("$500.00 estimated batch cost") })
+  it('ai-gpu-cost', () => { expect(headline('ai-gpu-cost', {"gpus": 4, "hoursPerDay": 12, "days": 30, "rate": 1.5})).toBe("$2,160.00 estimated GPU cost") })
+  it('gpu-memory', () => { expect(headline('gpu-memory', {"parameters": 7, "bytes": 2, "overhead": 20})).toBe("About 16.8 GB GPU memory needed") })
+
+  it('explicit non-zero messages instead of misleading zero results', () => {
+    expect(headline('context-window', { limit: 8000, system: 2000, prompt: 7000, reserved: 1000 })).toBe('Over the context limit by 2,000 tokens')
+    expect(headline('gemini-api-cost', { tokensPerRequest: 1000, requests: 100, price: 0.5, freeTokens: 5000000 })).toBe('$0.00 estimated API cost')
+    expect(get('gemini-api-cost').calculate({ tokensPerRequest: 1000, requests: 100, price: 0.5, freeTokens: 5000000 }).details.join(' ')).toMatch(/Within the free allowance/)
+    expect(headline('ai-usage-budget', { budget: 0, costPerRequest: 0.02, days: 30 })).toBe('No requests affordable on a zero budget')
+    expect(headline('prompt-efficiency', { original: 1200, optimised: 2000, requests: 1000, price: 5 })).toBe('No saving — optimised prompt is not shorter')
+    expect(headline('ai-model-comparison', { priceA: 5, scoreA: 50, priceB: 10, scoreB: 100 })).toBe('Both models give equal value per quality point')
+  })
+  it('invalid, zero, inverted and impossible inputs are refused', () => {
+    expect(headline('ai-token', { mode: 1, characters: 0, words: 750 })).toBe('Invalid result')
+    expect(headline('ai-api-cost', { inputTokens: 0, inputPrice: 3, outputTokens: 0, outputPrice: 15, requests: 10 })).toBe('Invalid result')
+    expect(headline('openai-api-pricing', { inputTokens: 1000, inputPrice: 3, cachedPercent: 120, cachedDiscount: 50, outputTokens: 0, outputPrice: 10 })).toBe('Invalid result')
+    expect(headline('context-window', { limit: 0, system: 0, prompt: 0, reserved: 0 })).toBe('Invalid result')
+    expect(headline('ai-model-comparison', { priceA: 5, scoreA: 0, priceB: 10, scoreB: 90 })).toBe('Invalid result')
+    expect(headline('ai-training-cost-estimator', { gpus: 8, hours: 100, rate: 2, utilisation: 0 })).toBe('Invalid result')
+    expect(headline('ai-training-cost-estimator', { gpus: 8, hours: 100, rate: 2, utilisation: 110 })).toBe('Invalid result')
+    expect(headline('ai-usage-budget', { budget: 500, costPerRequest: 0, days: 30 })).toBe('Invalid result')
+    expect(headline('ai-subscription-cost', { seats: 50, price: 20, months: 12, discount: 100 })).toBe('Invalid result')
+    expect(headline('ai-video-generation-cost', { clips: 20, seconds: 10, price: 0.5, resolution: 3 })).toBe('Invalid result')
+    expect(headline('image-resolution', { width: 0, height: 1080 })).toBe('Invalid result')
+    expect(headline('video-bitrate', { sizeMB: 100, seconds: 0 })).toBe('Invalid result')
+    expect(headline('ai-time-savings', { minutes: 60, timesPerWeek: 5, percent: 0 })).toBe('Invalid result')
+    expect(headline('ai-batch-processing-cost', { requests: 1000, tokensPerRequest: 2000, price: 5, discount: 100 })).toBe('Invalid result')
+    expect(headline('gpu-memory', { parameters: 7, bytes: 3, overhead: 20 })).toBe('Invalid result')
+    expect(headline('gpu-memory', { parameters: 0, bytes: 2, overhead: 20 })).toBe('Invalid result')
+    expect(headline('ai-api-cost', { inputTokens: Number.NaN, inputPrice: 3, outputTokens: 0, outputPrice: 15, requests: 1 })).toBe('Invalid result')
+    expect(headline('ai-chatbot-cost', { conversations: -5, messages: 10, tokensPerMessage: 800, price: 5 })).toBe('Invalid result')
+  })
+  it('empty and non-numeric field values are blocked by field validation', () => {
+    const errors = validateFieldValues(get('ai-api-cost'), { inputTokens: '', inputPrice: 'abc', outputTokens: '0', outputPrice: '15', requests: '1' }).errors
+    expect(Object.keys(errors).length).toBeGreaterThan(0)
+    expect(validateFieldValues(get('ai-api-cost'), { inputTokens: '1000000', inputPrice: '3', outputTokens: '500000', outputPrice: '15', requests: '1' }).errors).toEqual({})
+  })
+})
+

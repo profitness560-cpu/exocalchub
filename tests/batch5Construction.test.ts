@@ -28,8 +28,8 @@ describe('batch 5 construction: registration and URLs', () => {
     expect(new Set(calculators.map((c) => c.id)).size).toBe(calculators.length)
   })
 
-  it('counts 278 calculators (257 before batch 10 + 21 new), 35 in Construction', () => {
-    expect(calculators).toHaveLength(278)
+  it('counts 321 calculators (278 before batch 11 + 43 new), 35 in Construction', () => {
+    expect(calculators).toHaveLength(321)
     expect(calculators.filter((c) => c.category === 'construction')).toHaveLength(35)
     expect(categories.some((c) => c.id === 'construction')).toBe(true)
     expect(visibleCategories(calculators).some((c) => c.id === 'construction')).toBe(true)

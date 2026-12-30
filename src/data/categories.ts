@@ -75,6 +75,12 @@ export const categories: Category[] = [
     icon: '🏖️',
   },
   {
+    id: 'artificial-intelligence',
+    name: 'Artificial Intelligence',
+    description: 'AI tokens, API costs, models, media generation and GPU tools.',
+    icon: '🤖',
+  },
+  {
     id: 'conversion',
     name: 'Conversion',
     description: 'Unit and measurement converters.',

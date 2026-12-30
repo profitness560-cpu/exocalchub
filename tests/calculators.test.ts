@@ -149,9 +149,9 @@ describe('Phase 3 corrective actions', () => {
   it('F-02: only categories with calculators are shown; definitions are preserved', async () => {
     const { categories, visibleCategories } = await import('../src/data/categories')
     // All eleven definitions exist in the project architecture (Construction in Batch 5, Business in Batch 6, Parenting in Batch 7, Travel in Batch 8, Automotive in Batch 9).
-    expect(categories.map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'business', 'parenting', 'travel', 'automotive', 'retirement', 'conversion'])
-    // All twelve categories now have calculators (Everyday in Batch 4; Construction in Batch 5; Business in Batch 6; Parenting in Batch 7; Travel in Batch 8; Automotive in Batch 9; Retirement in Batch 10).
-    expect(visibleCategories(calculators).map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'business', 'parenting', 'travel', 'automotive', 'retirement', 'conversion'])
-    expect(visibleCategories(calculators).length).toBe(12)
+    expect(categories.map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'business', 'parenting', 'travel', 'automotive', 'retirement', 'artificial-intelligence', 'conversion'])
+    // All thirteen categories now have calculators (Everyday in Batch 4; Construction in Batch 5; Business in Batch 6; Parenting in Batch 7; Travel in Batch 8; Automotive in Batch 9; Retirement in Batch 10; Artificial Intelligence in Batch 11).
+    expect(visibleCategories(calculators).map((c) => c.id)).toEqual(['finance', 'health', 'math', 'everyday', 'education', 'construction', 'business', 'parenting', 'travel', 'automotive', 'retirement', 'artificial-intelligence', 'conversion'])
+    expect(visibleCategories(calculators).length).toBe(13)
   })
 })
